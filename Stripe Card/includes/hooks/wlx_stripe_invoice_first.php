@@ -1,7 +1,8 @@
 <?php
 /**
- * WHMCS 8.13: submit checkout with a non-card placeholder; then add the
- * existing WLX Stripe fee BEFORE changing the invoice to real Stripe.
+ * WLX Stripe Invoice First v1.2 for WHMCS 8.13.
+ * Checkout uses a non-card placeholder. When the customer opens the invoice,
+ * the WLX Stripe fee is added and the invoice is changed to real Stripe.
  * Requires the existing hook defining wlx_stripe_fee_handle() and
  * wlx_stripe_fee_config(). Never loads or alters the encrypted Stripe module.
  */
@@ -69,140 +70,272 @@ add_hook('ShoppingCartValidateCheckout', 1, static function (array $vars): array
     return [];
 });
 
+/**
+ * v1.2: move an invoice from the placeholder to the real Stripe gateway.
+ *
+ * The Stripe fee is added first. Only then is the gateway changed, so an
+ * invoice can never be paid by card without the fee. Returns true only when
+ * the invoice is stored with gateway "stripe".
+ */
+if (!function_exists('wlx_invoice_first_convert')) {
+    function wlx_invoice_first_convert(int $invoiceId): bool
+    {
+        $placeholder = 'wlxstripeinvoice';
+        try {
+            if (!function_exists('wlx_stripe_fee_handle') || !function_exists('wlx_stripe_fee_config')) {
+                throw new RuntimeException('WLX Stripe surcharge hook functions not loaded.');
+            }
+            $original = Capsule::table('tblinvoices')
+                ->where('id', $invoiceId)
+                ->first(['id', 'userid', 'status', 'paymentmethod']);
+            if (!$original) {
+                throw new RuntimeException('Invoice was not found.');
+            }
+            $current = strtolower((string)$original->paymentmethod);
+            if ($current === 'stripe') {
+                return true; // Already converted by an earlier request.
+            }
+            if ($current !== $placeholder) {
+                return false; // The customer picked another gateway.
+            }
+            $status = (string)$original->status;
+            if (!in_array($status, ['Unpaid', 'Payment Pending', 'Paid'], true)) {
+                throw new RuntimeException('Unsupported invoice status: ' . $status);
+            }
+
+            if ($status !== 'Paid') {
+                $feeSettings = wlx_stripe_fee_config();
+                if (empty($feeSettings['enabled']) || (string)($feeSettings['gateway'] ?? '') !== 'stripe') {
+                    throw new RuntimeException('Stripe fee configuration is disabled or mismatched.');
+                }
+
+                // Add the fee while the invoice still uses the placeholder.
+                $synced = wlx_stripe_fee_handle($invoiceId, 'stripe');
+                if (!$synced || ($synced['result'] ?? '') !== 'success') {
+                    throw new RuntimeException('Stripe surcharge sync failed.');
+                }
+
+                $feeRow = Capsule::table('mod_wlx_stripe_fees')
+                    ->where('invoice_id', $invoiceId)->first();
+                $hasFee = $feeRow
+                    && (int)$feeRow->line_item_id > 0
+                    && (int)$feeRow->amount_cents > 0
+                    && Capsule::table('tblinvoiceitems')
+                        ->where('id', (int)$feeRow->line_item_id)
+                        ->where('invoiceid', $invoiceId)
+                        ->exists();
+
+                $balance = (float)($synced['balance'] ?? 0);
+                if ($balance > 0 && !$hasFee) {
+                    throw new RuntimeException('Fee line is missing: refusing to enable Stripe on this invoice.');
+                }
+            }
+
+            $result = localAPI('UpdateInvoice', [
+                'invoiceid' => $invoiceId,
+                'paymentmethod' => 'stripe',
+            ]);
+            if (($result['result'] ?? '') !== 'success') {
+                throw new RuntimeException('UpdateInvoice failed: ' . ($result['message'] ?? 'unknown error'));
+            }
+            $actual = (string)Capsule::table('tblinvoices')
+                ->where('id', $invoiceId)->value('paymentmethod');
+            if ($actual !== 'stripe') {
+                throw new RuntimeException('Invoice gateway change was not persisted.');
+            }
+        } catch (Throwable $e) {
+            // A failed conversion leaves the placeholder in place, so no card
+            // can be charged. Support should read this log entry first.
+            wlx_invoice_first_log("Invoice #{$invoiceId}: conversion blocked: " . $e->getMessage());
+            return false;
+        }
+
+        // The invoice is ready. A problem below must not stop the customer.
+        try {
+            wlx_invoice_first_align_records($invoiceId, 0, (int)$original->userid);
+        } catch (Throwable $e) {
+            wlx_invoice_first_log("Invoice #{$invoiceId}: renewal records not updated: " . $e->getMessage());
+        }
+        wlx_invoice_first_log(
+            "Invoice #{$invoiceId}: " . ($status === 'Paid' ? 'already Paid, no fee applied' : 'surcharge applied')
+            . '; gateway now Stripe.'
+        );
+        return true;
+    }
+}
+
+/**
+ * Point the order, services, addons, domains and client default at the real
+ * gateway, so renewals never use the placeholder. Only records that still
+ * hold the placeholder are changed.
+ */
+if (!function_exists('wlx_invoice_first_align_records')) {
+    function wlx_invoice_first_align_records(int $invoiceId, int $orderId, int $clientId): void
+    {
+        $placeholder = 'wlxstripeinvoice';
+        $orderIds = $orderId > 0 ? [$orderId] : [];
+        $byType = ['Hosting' => [], 'Addon' => [], 'Domain' => []];
+        if ($invoiceId > 0) {
+            foreach (Capsule::table('tblorders')->where('invoiceid', $invoiceId)->pluck('id') as $id) {
+                $orderIds[] = (int)$id;
+            }
+            $items = Capsule::table('tblinvoiceitems')->where('invoiceid', $invoiceId)
+                ->where('relid', '>', 0)->get(['type', 'relid']);
+            foreach ($items as $item) {
+                $type = strpos((string)$item->type, 'Domain') === 0 ? 'Domain' : (string)$item->type;
+                if (isset($byType[$type])) {
+                    $byType[$type][] = (int)$item->relid;
+                }
+            }
+        }
+        $orderIds = array_values(array_unique($orderIds));
+        if ($orderIds) {
+            Capsule::table('tblorders')->whereIn('id', $orderIds)
+                ->where('paymentmethod', $placeholder)
+                ->update(['paymentmethod' => 'stripe']);
+        }
+
+        $targets = [
+            ['tblhosting', 'Hosting', 'UpdateClientProduct', 'serviceid'],
+            ['tbldomains', 'Domain', 'UpdateClientDomain', 'domainid'],
+            ['tblhostingaddons', 'Addon', null, null],
+        ];
+        foreach ($targets as [$table, $type, $command, $idField]) {
+            if (!Capsule::schema()->hasColumn($table, 'paymentmethod')) {
+                continue;
+            }
+            $ids = [];
+            foreach (['orderid' => $orderIds, 'id' => array_unique($byType[$type])] as $column => $values) {
+                if ($values) {
+                    foreach (Capsule::table($table)->whereIn($column, $values)
+                        ->where('paymentmethod', $placeholder)->pluck('id') as $id) {
+                        $ids[(int)$id] = (int)$id;
+                    }
+                }
+            }
+            if (!$ids) {
+                continue;
+            }
+            if ($command === null) {
+                Capsule::table($table)->whereIn('id', array_values($ids))
+                    ->update(['paymentmethod' => 'stripe']);
+                continue;
+            }
+            foreach ($ids as $id) {
+                $updated = localAPI($command, [$idField => $id, 'paymentmethod' => 'stripe']);
+                if (($updated['result'] ?? '') !== 'success') {
+                    wlx_invoice_first_log("{$type} #{$id} payment method update failed.");
+                }
+            }
+        }
+
+        // Set the client's default only if WHMCS chose our placeholder.
+        if ($clientId > 0) {
+            $clientDefault = (string)Capsule::table('tblclients')
+                ->where('id', $clientId)->value('defaultgateway');
+            if ($clientDefault === $placeholder) {
+                $updated = localAPI('UpdateClient', ['clientid' => $clientId, 'paymentmethod' => 'stripe']);
+                if (($updated['result'] ?? '') !== 'success') {
+                    wlx_invoice_first_log("Client #{$clientId} default gateway update failed.");
+                }
+            }
+        }
+    }
+}
+
+if (!function_exists('wlx_invoice_first_open_invoice')) {
+    function wlx_invoice_first_open_invoice(int $invoiceId, array $vars): void
+    {
+        $root = rtrim((string)($vars['WEB_ROOT'] ?? ''), '/');
+        header('Location: ' . $root . '/viewinvoice.php?id=' . $invoiceId, true, 302);
+        exit;
+    }
+}
+
+/**
+ * v1.2: an unpaid invoice KEEPS the placeholder here.
+ *
+ * Until v1.1 the gateway was changed to Stripe at this point, while WHMCS was
+ * still finishing the checkout. WHMCS then saw a card gateway and charged the
+ * customer's saved card at once, before the customer reached the invoice. The
+ * change now happens when the customer opens the invoice (see below).
+ */
 add_hook('AfterShoppingCartCheckout', 1, static function (array $vars): void {
-    $placeholder = 'wlxstripeinvoice';
     $paymentMethod = strtolower((string)($vars['PaymentMethod'] ?? $vars['paymentmethod'] ?? ''));
-    if ($paymentMethod !== $placeholder) {
+    if ($paymentMethod !== 'wlxstripeinvoice') {
         return;
     }
     $invoiceId = (int)($vars['InvoiceID'] ?? $vars['invoiceid'] ?? 0);
     $orderId = (int)($vars['OrderID'] ?? $vars['orderid'] ?? 0);
-    if ($invoiceId <= 0 || $orderId <= 0) {
-        wlx_invoice_first_log('Missing invoice/order ID for checkout conversion.');
-        return;
-    }
-
     try {
-        // Do not assume checkout completion means fee has been applied.
-        if (!function_exists('wlx_stripe_fee_handle') || !function_exists('wlx_stripe_fee_config')) {
-            throw new RuntimeException('WLX Stripe surcharge hook functions not loaded.');
+        if ($invoiceId <= 0) {
+            // Free order: nothing to pay, but renewals need the real gateway.
+            $clientId = (int)Capsule::table('tblorders')->where('id', $orderId)->value('userid');
+            wlx_invoice_first_align_records(0, $orderId, $clientId);
+            return;
         }
-        $original = Capsule::table('tblinvoices')
-            ->where('id', $invoiceId)
-            ->first(['id', 'userid', 'status', 'paymentmethod']);
-        if (!$original) {
-            throw new RuntimeException('Invoice was not found.');
+        $status = (string)Capsule::table('tblinvoices')->where('id', $invoiceId)->value('status');
+        if ($status === 'Paid') {
+            // Fully covered by account credit: no charge can follow.
+            wlx_invoice_first_convert($invoiceId);
         }
-        if (strtolower((string)$original->paymentmethod) !== $placeholder) {
-            throw new RuntimeException('Invoice is not assigned to the placeholder gateway.');
-        }
-        $status = (string)$original->status;
-        if (!in_array($status, ['Unpaid', 'Payment Pending', 'Paid'], true)) {
-            throw new RuntimeException('Unsupported invoice status: ' . $status);
-        }
-
-        if ($status !== 'Paid') {
-            $feeSettings = wlx_stripe_fee_config();
-            if (empty($feeSettings['enabled']) || (string)($feeSettings['gateway'] ?? '') !== 'stripe') {
-                throw new RuntimeException('Stripe fee configuration is disabled or mismatched.');
-            }
-
-            // Force the existing hook to calculate the Stripe fee while the invoice
-            // still uses the non-card placeholder. Only then enable Stripe payment.
-            $synced = wlx_stripe_fee_handle($invoiceId, 'stripe');
-            if (!$synced || ($synced['result'] ?? '') !== 'success') {
-                throw new RuntimeException('Stripe surcharge sync failed.');
-            }
-
-            $feeRow = Capsule::table('mod_wlx_stripe_fees')
-                ->where('invoice_id', $invoiceId)->first();
-            $hasFee = $feeRow
-                && (int)$feeRow->line_item_id > 0
-                && (int)$feeRow->amount_cents > 0
-                && Capsule::table('tblinvoiceitems')
-                    ->where('id', (int)$feeRow->line_item_id)
-                    ->where('invoiceid', $invoiceId)
-                    ->exists();
-
-            $balance = (float)($synced['balance'] ?? 0);
-            if ($balance > 0 && !$hasFee) {
-                throw new RuntimeException('Fee line is missing: refusing to enable Stripe on this invoice.');
-            }
-        } else {
-            // A 100%-credit-funded checkout is already paid; do not charge a
-            // processing fee, but correct the selected gateway for renewals.
-            wlx_invoice_first_log("Invoice #{$invoiceId} already Paid; no new Stripe fee applied.");
-        }
-        $result = localAPI('UpdateInvoice', [
-            'invoiceid' => $invoiceId,
-            'paymentmethod' => 'stripe',
-        ]);
-        if (($result['result'] ?? '') !== 'success') {
-            throw new RuntimeException('UpdateInvoice failed: ' . ($result['message'] ?? 'unknown error'));
-        }
-        $actual = (string)Capsule::table('tblinvoices')
-            ->where('id', $invoiceId)->value('paymentmethod');
-        if ($actual !== 'stripe') {
-            throw new RuntimeException('Invoice gateway change was not persisted.');
-        }
-
-        // Keep renewal records aligned with the real gateway; avoid leaving
-        // future recurring invoices assigned to the non-paying placeholder.
-        Capsule::table('tblorders')->where('id', $orderId)
-            ->where('paymentmethod', $placeholder)
-            ->update(['paymentmethod' => 'stripe']);
-
-        $serviceIds = (array)($vars['ServiceIDs'] ?? $vars['serviceids'] ?? []);
-        foreach (array_unique(array_map('intval', $serviceIds)) as $serviceId) {
-            if ($serviceId < 1) continue;
-            $updated = localAPI('UpdateClientProduct', [
-                'serviceid' => $serviceId,
-                'paymentmethod' => 'stripe',
-            ]);
-            if (($updated['result'] ?? '') !== 'success') {
-                wlx_invoice_first_log("Service #{$serviceId} payment method update failed.");
-            }
-        }
-        $domainIds = (array)($vars['DomainIDs'] ?? $vars['domainids'] ?? []);
-        foreach (array_unique(array_map('intval', $domainIds)) as $domainId) {
-            if ($domainId < 1) continue;
-            $updated = localAPI('UpdateClientDomain', [
-                'domainid' => $domainId,
-                'paymentmethod' => 'stripe',
-            ]);
-            if (($updated['result'] ?? '') !== 'success') {
-                wlx_invoice_first_log("Domain #{$domainId} payment method update failed.");
-            }
-        }
-        if (Capsule::schema()->hasColumn('tblhostingaddons', 'paymentmethod')) {
-            $addonIds = array_filter(array_map('intval',
-                (array)($vars['AddonIDs'] ?? $vars['addonids'] ?? [])
-            ));
-            if ($addonIds) {
-                Capsule::table('tblhostingaddons')->whereIn('id', $addonIds)
-                    ->where('paymentmethod', $placeholder)
-                    ->update(['paymentmethod' => 'stripe']);
-            }
-        }
-        // Set the client's default only if WHMCS chose our placeholder.
-        $clientId = (int)$original->userid;
-        $clientDefault = (string)Capsule::table('tblclients')
-            ->where('id', $clientId)->value('defaultgateway');
-        if ($clientDefault === $placeholder) {
-            $updated = localAPI('UpdateClient', [
-                'clientid' => $clientId,
-                'paymentmethod' => 'stripe',
-            ]);
-            if (($updated['result'] ?? '') !== 'success') {
-                wlx_invoice_first_log("Client #{$clientId} default gateway update failed.");
-            }
-        }
-        wlx_invoice_first_log("Invoice #{$invoiceId}, order #{$orderId}: surcharge applied; gateway now Stripe.");
     } catch (Throwable $e) {
-        // IMPORTANT: A failed conversion does not trigger a live card charge.
-        // Support should investigate the logged exception before manually
-        // switching the placeholder gateway to real Stripe.
-        wlx_invoice_first_log("Invoice #{$invoiceId}: conversion blocked: " . $e->getMessage());
+        wlx_invoice_first_log("Invoice #{$invoiceId}, order #{$orderId}: " . $e->getMessage());
+    }
+});
+
+/**
+ * v1.2: after checkout, go straight to the invoice instead of the WHMCS
+ * "order complete" page. Runs after WHMCS has finished the order.
+ */
+add_hook('ClientAreaPageCart', 1, static function (array $vars): array {
+    $invoiceId = (int)($vars['invoiceid'] ?? 0);
+    if (($vars['templatefile'] ?? '') !== 'complete' || $invoiceId <= 0) {
+        return [];
+    }
+    $invoice = Capsule::table('tblinvoices')->where('id', $invoiceId)->first(['status', 'paymentmethod']);
+    if ($invoice && $invoice->status === 'Unpaid' && $invoice->paymentmethod === 'wlxstripeinvoice') {
+        wlx_invoice_first_open_invoice($invoiceId, $vars);
+    }
+    return [];
+});
+
+/**
+ * v1.2: the customer has opened the invoice. Add the fee, enable Stripe and
+ * reload once, so that the page shows the final total and the card button.
+ * Runs before the fee hooks (lowest priority number first). It also covers
+ * invoices made outside the cart, such as "add funds".
+ */
+add_hook('ClientAreaPageViewInvoice', -100, static function (array $vars): array {
+    $invoiceId = (int)($vars['invoiceid'] ?? ($_GET['id'] ?? 0));
+    if ($invoiceId <= 0 || !empty($vars['invalidInvoiceIdRequested'])) {
+        return [];
+    }
+    $invoice = Capsule::table('tblinvoices')->where('id', $invoiceId)->first(['status', 'paymentmethod']);
+    if (!$invoice || $invoice->paymentmethod !== 'wlxstripeinvoice'
+        || !in_array($invoice->status, ['Unpaid', 'Payment Pending'], true)) {
+        return [];
+    }
+    // Reload only after a stored change; a failure must not cause a loop.
+    if (wlx_invoice_first_convert($invoiceId)) {
+        wlx_invoice_first_open_invoice($invoiceId, $vars);
+    }
+    return [];
+});
+
+/**
+ * v1.2: an invoice settled in another way (for example, marked paid by staff)
+ * before the customer opened it must not leave the placeholder on renewals.
+ */
+add_hook('InvoicePaid', 50, static function (array $vars): void {
+    $invoiceId = (int)($vars['invoiceid'] ?? 0);
+    try {
+        $invoice = Capsule::table('tblinvoices')->where('id', $invoiceId)->first(['userid', 'paymentmethod']);
+        if ($invoice && $invoice->paymentmethod === 'wlxstripeinvoice') {
+            wlx_invoice_first_align_records($invoiceId, 0, (int)$invoice->userid);
+        }
+    } catch (Throwable $e) {
+        wlx_invoice_first_log("Invoice #{$invoiceId}: " . $e->getMessage());
     }
 });
 
