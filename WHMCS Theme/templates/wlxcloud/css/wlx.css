@@ -1306,3 +1306,9 @@ body.wf-body #order-standard_cart .primary-bg-color{background-color:transparent
 .wf-choices.is-4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .wf-quote-direct{margin:20px 0 0;text-align:center;color:var(--wf-muted)}
 @media (max-width:767px){.wf-choices.is-4{grid-template-columns:1fr}}
+
+/* Footer: brand + three link columns */
+.wf-footer-grid{grid-template-columns:minmax(0,1.9fr) repeat(3,minmax(0,1fr));gap:48px}
+.wf-footer-about{max-width:370px}
+@media (max-width:1199px){.wf-footer-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px}}
+@media (max-width:767px){.wf-footer-grid{grid-template-columns:1fr 1fr;gap:32px 24px}}

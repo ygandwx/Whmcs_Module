@@ -21,7 +21,7 @@
             <div class="wf-footer-grid">
                 <div class="wf-footer-col">
                     <a class="wf-logo" href="{$WEB_ROOT}/" aria-label="WLX Limited"><span class="wf-logo-mark" aria-hidden="true"><img src="{$WEB_ROOT}/templates/{$template}/img/wlx-mark.svg" alt="" width="22" height="22"></span><span class="wf-logo-word">WLX</span></a>
-                    <p class="wf-footer-about">{$LANG.wlxF_footerAbout|default:'Dedicated servers, colocation, IP transit and IP resources in Hong Kong.'}</p>
+                    <p class="wf-footer-about">{$LANG.wlxF_footerAbout|default:'WLX provides reliable, cost-effective servers and network services.'}</p>
                     <ul class="wf-footer-contact">
                         <li><a href="mailto:wlx@wlx.hk">{include file="$template/includes/wf-icon.tpl" i="mail"}wlx@wlx.hk</a></li>
                         <li><a href="tel:+15057388898">{include file="$template/includes/wf-icon.tpl" i="phone"}+1 505-738-8898</a></li>
@@ -50,18 +50,6 @@
                     <a href="{routePath('announcement-index')}">{$LANG.wlxF_navNews|default:'News'}</a>
                     <a href="{$WEB_ROOT}/public/company/contact/">{$LANG.wlxF_navContact|default:'Contact us'}</a>
                 </nav>
-                <nav class="wf-footer-col" aria-label="{$LANG.wlxC_account|default:'Account'|escape}">
-                    <p class="wf-footer-title">{$LANG.wlxC_account|default:'Account'}</p>
-                    {if $loggedin}
-                        <a href="{$WEB_ROOT}/clientarea.php">{$LANG.wlxF_console|default:'Console'}</a>
-                        <a href="{$WEB_ROOT}/clientarea.php?action=invoices">{lang key='invoices'}</a>
-                    {else}
-                        <a href="{$WEB_ROOT}/clientarea.php">{lang key='login'}</a>
-                        <a href="{$WEB_ROOT}/register.php">{$LANG.wlxF_createAccount|default:'Create an account'}</a>
-                    {/if}
-                    <a href="{$WEB_ROOT}/submitticket.php">{lang key='navopenticket'}</a>
-                    <a href="{routePath('knowledgebase-index')}">{lang key='knowledgebasetitle'}</a>
-                </nav>
             </div>
 
             <div class="wf-paystrip">
@@ -70,9 +58,7 @@
                     <li><img src="{$WEB_ROOT}/templates/{$template}/img/payments/alipay.svg" alt="" width="20" height="20">{$LANG.wlxF_payAlipay|default:'Alipay'}</li>
                     <li><img src="{$WEB_ROOT}/templates/{$template}/img/payments/visa.svg" alt="" width="20" height="20">Visa</li>
                     <li><img src="{$WEB_ROOT}/templates/{$template}/img/payments/mastercard.svg" alt="" width="20" height="20">Mastercard</li>
-                    <li><img src="{$WEB_ROOT}/templates/{$template}/img/payments/card.svg" alt="" width="20" height="20">{$LANG.wlxF_payCard|default:'Bank card'}</li>
-                    <li><img src="{$WEB_ROOT}/templates/{$template}/img/payments/bitcoin.svg" alt="" width="20" height="20">Bitcoin</li>
-                    <li><img src="{$WEB_ROOT}/templates/{$template}/img/payments/tether.svg" alt="" width="20" height="20">USDT</li>
+                    <li><img src="{$WEB_ROOT}/templates/{$template}/img/payments/card.svg" alt="" width="20" height="20">{$LANG.wlxF_payCard|default:'Credit card'}</li>
                     <li><img src="{$WEB_ROOT}/templates/{$template}/img/payments/bank.svg" alt="" width="20" height="20">{$LANG.wlxF_payBank|default:'Bank transfer'}</li>
                 </ul>
             </div>
