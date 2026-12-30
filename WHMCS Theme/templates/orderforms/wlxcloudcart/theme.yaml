@@ -1,0 +1,11 @@
+# WLX Cloud Cart — order form template, child of Standard Cart.
+# Only products.tpl is overridden; everything else comes from standard_cart.
+name: "WLX Cloud Cart"
+description: "Standard Cart with WLX product cards, styled by the WLX Cloud theme."
+author: "WLX Limited"
+config:
+  parent: standard_cart
+dependencies:
+  bootstrap: 3||4
+  jquery: 1.12
+  fontawesome: 5

@@ -1,0 +1,12 @@
+# WLX Cloud — WHMCS client area theme (child of Twenty-One)
+name: "WLX Cloud"
+description: "WLX Limited light theme for WHMCS 8.13: product pages, sign-in, ordering and console in one design. Child theme of Twenty-One."
+author: "WLX Limited"
+config:
+  parent: twenty-one
+properties:
+  serverSidePagination: false
+provides:
+  bootstrap: 4.5.3
+  jquery: 1.12.4
+  fontawesome: 5.10.1

@@ -1,0 +1,92 @@
+{* WLX Cloud — homepage (index.php and /public/home/) *}
+<section class="wf-home-hero">
+    <div class="wf-globe" aria-hidden="true"><canvas data-wf-globe></canvas></div>
+    <div class="wf-home-hero-in">
+        <div class="wf-home-hero-copy">
+            <h1 class="wf-h1 wf-rise">{$LANG.wlxC_homeTitle|default:'Dedicated servers and IP resources in Hong Kong'}</h1>
+            <p class="wf-lead wf-rise-2">{$LANG.wlxC_homeLead|default:'Rent bare metal, lease IPv4 and IPv6, and register your own ASN, all from the team that runs the hardware and the network.'}</p>
+            <div class="wf-actions wf-rise-3">
+                <a class="wf-btn wf-btn-primary wf-btn-lg" href="#servers">{$LANG.wlxC_shopServers|default:'Choose a server'}</a>
+                <a class="wf-btn wf-btn-ghost wf-btn-lg" href="#ip-asn">{$LANG.wlxC_shopIp|default:'IP and ASN services'}</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<nav class="wf-entry" aria-label="{$LANG.wlxC_navProducts|default:'Products'|escape}">
+    <ul>
+        <li><a href="{$WEB_ROOT}/public/service/dedicated-servers/"><span class="wf-ico">{include file="$template/includes/wf-icon.tpl" i="server"}</span><b>{$LANG.wlxF_navDedicated|default:'Dedicated servers'}</b><span class="wf-entry-price">{if $wlxDedicatedFrom}{$LANG.wlxC_from|default:'From'} <strong>{$wlxDedicatedFrom}</strong>/{$LANG.wlxV47PerMonth|default:'mo'}{else}{$LANG.wlxC_seeStock|default:'See live stock'}{/if}</span></a></li>
+        {if !empty($wlxIpProducts)}
+            {foreach $wlxIpProducts as $item}
+                {if $item@iteration <= 3}
+                <li><a href="{$WEB_ROOT}/public/service/lir-service/#{$item.kind|escape}"><span class="wf-ico">{include file="$template/includes/wf-icon.tpl" i=$item.icon}</span><b>{if $item.kind == 'ipv4'}{$LANG.wlxC_ipv4Title|default:'IPv4 leasing'}{elseif $item.kind == 'ipv6'}{$LANG.wlxC_ipv6Title|default:'IPv6 leasing'}{elseif $item.kind == 'asn'}{$LANG.wlxC_asnTitle|default:'ASN registration'}{else}{$item.name|escape}{/if}</b><span class="wf-entry-price">{$LANG.wlxC_from|default:'From'} <strong>{$item.priceShort}</strong>{if $item.cycle == 'year'}/{$LANG.wlxC_year|default:'year'}{elseif $item.cycle == 'month'}/{$LANG.wlxC_month|default:'month'}{/if}</span></a></li>
+                {/if}
+            {/foreach}
+        {else}
+            <li><a href="{$WEB_ROOT}/public/service/lir-service/"><span class="wf-ico">{include file="$template/includes/wf-icon.tpl" i="ip"}</span><b>{$LANG.wlxC_navIp|default:'IP and ASN'}</b><span class="wf-entry-price">{$LANG.wlxF_byQuote|default:'By quote'}</span></a></li>
+            <li><a href="{$WEB_ROOT}/public/service/ip-transit/"><span class="wf-ico">{include file="$template/includes/wf-icon.tpl" i="route"}</span><b>{$LANG.wlxF_navTransit|default:'IP transit'}</b><span class="wf-entry-price">{$LANG.wlxF_byQuote|default:'By quote'}</span></a></li>
+            <li><a href="{$WEB_ROOT}/public/service/colocation/"><span class="wf-ico">{include file="$template/includes/wf-icon.tpl" i="rack"}</span><b>{$LANG.wlxF_navColo|default:'Colocation'}</b><span class="wf-entry-price">{$LANG.wlxF_byQuote|default:'By quote'}</span></a></li>
+        {/if}
+    </ul>
+</nav>
+
+<section class="wf-section" id="servers">
+    <div class="wf-title is-row">
+        <div>
+            <h2 class="wf-h2">{$LANG.wlxF_navDedicated|default:'Dedicated servers'}</h2>
+            <p>{$LANG.wlxC_homeServersText|default:'Live stock and prices in our Hong Kong facility. Every server includes IPv4, IPv6 and transfer on our own network.'}</p>
+        </div>
+        <a class="wf-link" href="{$WEB_ROOT}/public/service/dedicated-servers/">{$LANG.wlxC_allServers|default:'Compare all servers'}</a>
+    </div>
+    {include file="$template/includes/wf-servercards.tpl" max=4}
+</section>
+
+<div class="wf-tint">
+    <section class="wf-section" id="ip-asn">
+        <div class="wf-title is-row">
+            <div>
+                <h2 class="wf-h2">{$LANG.wlxC_navIp|default:'IP and ASN'}</h2>
+                <p>{$LANG.wlxC_homeIpText|default:'Lease address space or register an AS number, with routing objects set up by our LIR team.'}</p>
+            </div>
+            <a class="wf-link" href="{$WEB_ROOT}/public/service/lir-service/">{$LANG.wlxC_ipDetails|default:'How it works'}</a>
+        </div>
+        {include file="$template/includes/wf-ipcards.tpl"}
+    </section>
+</div>
+
+<section class="wf-section">
+    <div class="wf-title"><h2 class="wf-h2">{$LANG.wlxC_moreTitle|default:'More ways to run on our network'}</h2></div>
+    <div class="wf-more">
+        <a href="{$WEB_ROOT}/public/service/gpu-servers/"><div><h3>{$LANG.wlxF_navGpu|default:'GPU servers'}</h3><p>{$LANG.wlxC_moreGpu|default:'Dedicated GPUs for inference and private models, at a fixed monthly price.'}</p><span class="wf-link">{$LANG.wlxC_view|default:'View'}</span></div><img src="{$WEB_ROOT}/templates/{$template}/img/art/gpu.svg" alt="" width="640" height="480" loading="lazy"></a>
+        <a href="{$WEB_ROOT}/public/service/colocation/"><div><h3>{$LANG.wlxF_navColo|default:'Colocation'}</h3><p>{$LANG.wlxC_moreColo|default:'Rack space with A + B power, cross-connects and remote hands.'}</p><span class="wf-link">{$LANG.wlxC_view|default:'View'}</span></div><img src="{$WEB_ROOT}/templates/{$template}/img/art/rack.svg" alt="" width="640" height="480" loading="lazy"></a>
+    </div>
+</section>
+
+<section class="wf-section">
+    <div class="wf-title">
+        <h2 class="wf-h2">{$LANG.wlxC_netTitle|default:'Our own network'}</h2>
+        <p>{$LANG.wlxC_netText|default:'We run the servers, the racks and the routing ourselves, so one team answers when something needs fixing.'}</p>
+    </div>
+    <dl class="wf-figs">
+        <div>{include file="$template/includes/wf-icon.tpl" i="globe"}<dt>{$LANG.wlxC_figSla|default:'Network SLA'}</dt><dd>99.9%</dd></div>
+        <div>{include file="$template/includes/wf-icon.tpl" i="pulse"}<dt>{$LANG.wlxC_figTransfer|default:'Monthly transfer per server'}</dt><dd>20 TB</dd></div>
+        <div>{include file="$template/includes/wf-icon.tpl" i="route"}<dt>{$LANG.wlxC_figStack|default:'Dual-stack BGP routing'}</dt><dd>IPv4 + IPv6</dd></div>
+        <div>{include file="$template/includes/wf-icon.tpl" i="bolt"}<dt>{$LANG.wlxC_figPower|default:'Independent power feeds'}</dt><dd>A + B</dd></div>
+    </dl>
+    <div class="wf-carriers">
+        <p>{$LANG.wlxC_carriers|default:'Blended transit and cloud connectivity'}</p>
+        <ul>
+            <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/pccw.webp" alt="PCCW Global" width="138" height="46" loading="lazy"></li>
+            <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/cogent.webp" alt="Cogent" width="125" height="40" loading="lazy"></li>
+            <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/tata.webp" alt="Tata Communications" width="226" height="14" loading="lazy"></li>
+            <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/ntt.webp" alt="NTT" width="118" height="36" loading="lazy"></li>
+            <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/he.webp" alt="Hurricane Electric" width="176" height="40" loading="lazy"></li>
+            <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/cloudflare.svg" alt="Cloudflare" width="148" height="22" loading="lazy"></li>
+            <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/aws.svg" alt="AWS" width="64" height="38" loading="lazy"></li>
+            <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/google.svg" alt="Google" width="104" height="34" loading="lazy"></li>
+        </ul>
+    </div>
+</section>
+
+{include file="$template/includes/wf-cta.tpl" t=$LANG.wlxC_ctaTitle|default:'Need something we do not list?' p=$LANG.wlxC_ctaText|default:'Tell us the hardware, prefix or bandwidth you need. We reply with a configuration and price within 24 hours.' svc=""}
+<script src="{$WEB_ROOT}/templates/{$template}/js/globe.js?v={$versionHash}-wc1" defer></script>

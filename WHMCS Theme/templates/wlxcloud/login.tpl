@@ -1,0 +1,71 @@
+{* Sign-in page: standard login fields inside the WLX layout. *}
+<div class="providerLinkingFeedback"></div>
+
+<div class="wf-login">
+<div class="wf-login-form">
+<form method="post" action="{routePath('login-validate')}" class="login-form" role="form">
+    <div class="card">
+        <div class="card-body">
+            <div class="mb-4">
+                <h1 class="wf-h2" style="margin:0 0 6px">{$LANG.wlxC_signInTitle|default:'Sign in to WLX'}</h1>
+                <p class="text-muted mb-0">{$LANG.wlxC_signInText|default:'Manage your servers, IP resources, invoices and support.'}</p>
+            </div>
+            {include file="$template/includes/flashmessage.tpl"}
+            <div class="form-group">
+                <label for="inputEmail" class="form-control-label">{lang key='clientareaemail'}</label>
+                <div class="input-group input-group-merge">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                    </div>
+                    <input type="email" class="form-control" name="username" id="inputEmail" placeholder="name@example.com" autofocus>
+                </div>
+            </div>
+            <div class="form-group mb-4 focused">
+                <div class="d-flex align-items-center justify-content-between">
+                    <label for="inputPassword" class="form-control-label">{lang key='clientareapassword'}</label>
+                    <div class="mb-2">
+                        <a href="{routePath('password-reset-begin')}" class="small text-muted" tabindex="-1">{lang key='forgotpw'}</a>
+                    </div>
+                </div>
+                <div class="input-group input-group-merge">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-key"></i></span>
+                    </div>
+                    <input type="password" class="form-control pw-input" name="password" id="inputPassword" placeholder="{lang key='clientareapassword'}" autocomplete="off">
+                    <div class="input-group-append">
+                        <button class="btn btn-default btn-reveal-pw" type="button" tabindex="-1">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {if $captcha->isEnabled()}
+                {include file="$template/includes/captcha.tpl"}
+            {/if}
+            <div class="float-left">
+                <button id="login" type="submit" class="btn btn-primary{$captcha->getButtonClass($captchaForm)}">
+                    {$LANG.wlxC_signIn|default:'Sign in'}
+                </button>
+            </div>
+            <div class="text-right">
+                <label>
+                    <input type="checkbox" class="form-check-input" name="rememberme" />
+                    {lang key='loginrememberme'}
+                </label>
+            </div>
+        </div>
+        <div class="card-footer px-md-5">
+            <small>{lang key='userLogin.notRegistered'}</small>
+            <a href="{$WEB_ROOT}/register.php" class="small font-weight-bold">{lang key='userLogin.createAccount'}</a>
+        </div>
+    </div>
+</form>
+
+{include file="$template/includes/linkedaccounts.tpl" linkContext="login" customFeedback=true}
+</div>
+<aside class="wf-login-media">
+    <img src="{$WEB_ROOT}/templates/{$template}/img/art/server.svg" alt="" width="640" height="480">
+    <h2>{$LANG.wlxC_authAsideTitle|default:'One account for everything on WLX'}</h2>
+    {include file="$template/includes/wf-authticks.tpl"}
+</aside>
+</div>
