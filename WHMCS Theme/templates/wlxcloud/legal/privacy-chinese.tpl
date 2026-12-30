@@ -1,18 +1,24 @@
-<section class="wlx-p29-legal-hero wlx-v42-legal-hero">
-    <div class="wlx-container">
-        <span class="wlx-p29-kicker"><i></i>法律文件</span>
-        <h1>私隱政策</h1>
-        <p>說明 WLX Limited 如何處理帳戶、帳單、驗證、網絡資源、支援及基礎設施服務資料。</p>
-        <div class="wlx-p29-legal-meta"><span>生效日期：2026 年 8 月 9 日</span><span>WLX Limited</span></div>
-        <div class="wlx-p30-legal-summary wlx-v42-legal-summary">
-            <div><span>資料使用者</span><strong>WLX Limited</strong></div>
-            <div><span>文件結構</span><strong>14 個重點章節</strong></div>
-            <div><span>私隱聯絡</span><strong>wlx@wlx.hk</strong></div>
+<section class="wf-hero">
+    <div class="wf-hero-in">
+        <div class="wf-hero-copy">
+            <h1 class="wf-h1 wf-rise-2">私隱政策</h1>
+            <p class="wf-lead wf-rise-3">說明 WLX Limited 如何處理帳戶、帳單、驗證、網絡資源、支援及基礎設施服務資料。</p>
+            <div class="wlx-p29-legal-meta wf-rise-3"><span>生效日期：2026 年 8 月 9 日</span><span>WLX Limited</span></div>
+        </div>
+        <div class="wf-hero-media">
+            <img src="{$WEB_ROOT}/templates/{$template}/img/art/legal.svg" alt="" width="640" height="480">
         </div>
     </div>
 </section>
 
 <section class="wlx-p29-legal-body wlx-v42-legal-body">
+    <div class="wlx-container">
+        <div class="wlx-p30-legal-summary">
+            <div><span>資料使用者</span><strong>WLX Limited</strong></div>
+            <div><span>文件結構</span><strong>14 個重點章節</strong></div>
+            <div><span>私隱聯絡</span><strong>wlx@wlx.hk</strong></div>
+        </div>
+    </div>
     <div class="wlx-container wlx-p29-legal-layout wlx-v42-legal-layout">
         <aside class="wlx-p29-legal-nav wlx-v42-legal-nav" aria-label="目錄">
             <span>目錄 · 14 節</span>

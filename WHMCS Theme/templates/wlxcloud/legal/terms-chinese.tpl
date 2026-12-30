@@ -1,18 +1,24 @@
-<section class="wlx-p29-legal-hero wlx-v42-legal-hero">
-    <div class="wlx-container">
-        <span class="wlx-p29-kicker"><i></i>法律文件</span>
-        <h1>服務條款</h1>
-        <p>適用於獨立伺服器、互聯網號碼資源、ASN 與 LIR 協調、頻寬、IP Transit、機櫃託管及相關基礎設施服務的專門條款。</p>
-        <div class="wlx-p29-legal-meta"><span>生效日期：2026 年 12 月 31 日</span><span>WLX Limited</span></div>
-        <div class="wlx-p30-legal-summary wlx-v42-legal-summary">
-            <div><span>核心服務</span><strong>運算 · 網絡 · 資源</strong></div>
-            <div><span>文件結構</span><strong>18 個重點章節</strong></div>
-            <div><span>管轄法律</span><strong>香港</strong></div>
+<section class="wf-hero">
+    <div class="wf-hero-in">
+        <div class="wf-hero-copy">
+            <h1 class="wf-h1 wf-rise-2">服務條款</h1>
+            <p class="wf-lead wf-rise-3">適用於獨立伺服器、互聯網號碼資源、ASN 與 LIR 協調、頻寬、IP Transit、機櫃託管及相關基礎設施服務的專門條款。</p>
+            <div class="wlx-p29-legal-meta wf-rise-3"><span>生效日期：2026 年 12 月 31 日</span><span>WLX Limited</span></div>
+        </div>
+        <div class="wf-hero-media">
+            <img src="{$WEB_ROOT}/templates/{$template}/img/art/legal.svg" alt="" width="640" height="480">
         </div>
     </div>
 </section>
 
 <section class="wlx-p29-legal-body wlx-v42-legal-body">
+    <div class="wlx-container">
+        <div class="wlx-p30-legal-summary">
+            <div><span>核心服務</span><strong>運算 · 網絡 · 資源</strong></div>
+            <div><span>文件結構</span><strong>18 個重點章節</strong></div>
+            <div><span>管轄法律</span><strong>香港</strong></div>
+        </div>
+    </div>
     <div class="wlx-container wlx-p29-legal-layout wlx-v42-legal-layout">
         <aside class="wlx-p29-legal-nav wlx-v42-legal-nav" aria-label="目錄">
             <span>目錄 · 18 節</span>

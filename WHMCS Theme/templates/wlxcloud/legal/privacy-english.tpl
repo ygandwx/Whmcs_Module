@@ -1,18 +1,24 @@
-<section class="wlx-p29-legal-hero wlx-v42-legal-hero">
-    <div class="wlx-container">
-        <span class="wlx-p29-kicker"><i></i>LEGAL</span>
-        <h1>Privacy Policy</h1>
-        <p>How WLX Limited handles account, billing, verification, network-resource, support, and infrastructure-service data.</p>
-        <div class="wlx-p29-legal-meta"><span>Effective date: 9 August 2026</span><span>WLX Limited</span></div>
-        <div class="wlx-p30-legal-summary wlx-v42-legal-summary">
-            <div><span>DATA USER</span><strong>WLX Limited</strong></div>
-            <div><span>STRUCTURE</span><strong>14 focused sections</strong></div>
-            <div><span>PRIVACY CONTACT</span><strong>wlx@wlx.hk</strong></div>
+<section class="wf-hero">
+    <div class="wf-hero-in">
+        <div class="wf-hero-copy">
+            <h1 class="wf-h1 wf-rise-2">Privacy Policy</h1>
+            <p class="wf-lead wf-rise-3">How WLX Limited handles account, billing, verification, network-resource, support, and infrastructure-service data.</p>
+            <div class="wlx-p29-legal-meta wf-rise-3"><span>Effective date: 9 August 2026</span><span>WLX Limited</span></div>
+        </div>
+        <div class="wf-hero-media">
+            <img src="{$WEB_ROOT}/templates/{$template}/img/art/legal.svg" alt="" width="640" height="480">
         </div>
     </div>
 </section>
 
 <section class="wlx-p29-legal-body wlx-v42-legal-body">
+    <div class="wlx-container">
+        <div class="wlx-p30-legal-summary">
+            <div><span>DATA USER</span><strong>WLX Limited</strong></div>
+            <div><span>STRUCTURE</span><strong>14 focused sections</strong></div>
+            <div><span>PRIVACY CONTACT</span><strong>wlx@wlx.hk</strong></div>
+        </div>
+    </div>
     <div class="wlx-container wlx-p29-legal-layout wlx-v42-legal-layout">
         <aside class="wlx-p29-legal-nav wlx-v42-legal-nav" aria-label="Contents">
             <span>CONTENTS · 14 SECTIONS</span>
