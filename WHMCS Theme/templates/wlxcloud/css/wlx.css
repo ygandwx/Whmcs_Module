@@ -1139,11 +1139,10 @@ html[lang="zh-Hant"] .wf-h1,html[lang="zh-Hant"] .wf-h2{letter-spacing:.005em}
 .wf-marquee li{flex:none;width:216px;height:100px;padding:0 26px;display:flex;align-items:center;justify-content:center;background:var(--wf-page);border-radius:var(--wf-radius-sm)}
 .wf-marquee img{display:block;max-width:100%;height:auto;mix-blend-mode:multiply}
 @keyframes wf-marquee{to{transform:translateX(-50%)}}
+/* systems with animations switched off get the same loop at half speed */
 @media (prefers-reduced-motion:reduce){
-  .wf-marquee{-webkit-mask-image:none;mask-image:none}
-  .wf-marquee-track{width:auto}
-  .wf-marquee ul{flex:1;flex-wrap:wrap;justify-content:center;padding:0}
-  .wf-marquee ul[aria-hidden]{display:none}
+  .wf-marquee .wf-marquee-track{animation:wf-marquee 80s linear infinite!important}
+  .wf-marquee:hover .wf-marquee-track{animation-play-state:paused!important}
 }
 
 /* Call to action band */
