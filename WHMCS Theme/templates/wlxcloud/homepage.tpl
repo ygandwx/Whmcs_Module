@@ -75,16 +75,22 @@
     </dl>
     <div class="wf-carriers">
         <p>{$LANG.wlxC_carriers|default:'Blended transit and cloud connectivity'}</p>
-        <ul>
-            <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/pccw.webp" alt="PCCW Global" width="138" height="46" loading="lazy"></li>
-            <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/cogent.webp" alt="Cogent" width="125" height="40" loading="lazy"></li>
-            <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/tata.webp" alt="Tata Communications" width="226" height="14" loading="lazy"></li>
-            <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/ntt.webp" alt="NTT" width="118" height="36" loading="lazy"></li>
-            <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/he.webp" alt="Hurricane Electric" width="176" height="40" loading="lazy"></li>
-            <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/cloudflare.svg" alt="Cloudflare" width="148" height="22" loading="lazy"></li>
-            <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/aws.svg" alt="AWS" width="64" height="38" loading="lazy"></li>
-            <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/google.svg" alt="Google" width="104" height="34" loading="lazy"></li>
-        </ul>
+        {capture name="wfCarriers"}
+        <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/pccw.webp" alt="PCCW Global" width="138" height="46" decoding="async"></li>
+        <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/cogent.webp" alt="Cogent" width="125" height="40" decoding="async"></li>
+        <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/tata.webp" alt="Tata Communications" width="226" height="14" decoding="async"></li>
+        <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/ntt.webp" alt="NTT" width="118" height="36" decoding="async"></li>
+        <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/he.webp" alt="Hurricane Electric" width="176" height="40" decoding="async"></li>
+        <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/cloudflare.svg" alt="Cloudflare" width="148" height="22" decoding="async"></li>
+        <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/aws.svg" alt="AWS" width="64" height="38" decoding="async"></li>
+        <li><img src="{$WEB_ROOT}/templates/{$template}/img/carriers/google.svg" alt="Google" width="104" height="34" decoding="async"></li>
+        {/capture}
+        <div class="wf-marquee">
+            <div class="wf-marquee-track">
+                <ul>{$smarty.capture.wfCarriers nofilter}</ul>
+                <ul aria-hidden="true">{$smarty.capture.wfCarriers nofilter}</ul>
+            </div>
+        </div>
     </div>
 </section>
 
