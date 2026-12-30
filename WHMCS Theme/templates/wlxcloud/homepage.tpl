@@ -69,7 +69,7 @@
     </div>
     <dl class="wf-figs">
         <div>{include file="$template/includes/wf-icon.tpl" i="globe"}<dt>{$LANG.wlxC_figSla|default:'Network SLA'}</dt><dd>99.9%</dd></div>
-        <div>{include file="$template/includes/wf-icon.tpl" i="pulse"}<dt>{$LANG.wlxC_figTransfer|default:'Monthly transfer per server'}</dt><dd>20 TB</dd></div>
+        <div>{include file="$template/includes/wf-icon.tpl" i="map"}<dt>{$LANG.wlxC_figRegion|default:'Optimized network'}</dt><dd>{$LANG.wlxC_figRegionValue|default:'Asia-Pacific'}</dd></div>
         <div>{include file="$template/includes/wf-icon.tpl" i="route"}<dt>{$LANG.wlxC_figStack|default:'Dual-stack BGP routing'}</dt><dd>IPv4 + IPv6</dd></div>
         <div>{include file="$template/includes/wf-icon.tpl" i="bolt"}<dt>{$LANG.wlxC_figPower|default:'Independent power feeds'}</dt><dd>A + B</dd></div>
     </dl>
