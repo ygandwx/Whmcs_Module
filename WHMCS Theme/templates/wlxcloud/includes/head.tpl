@@ -4,12 +4,13 @@
 <link href="{assetPath file='all.min.css'}?v={$versionHash}" rel="stylesheet">
 <link href="{assetPath file='theme.min.css'}?v={$versionHash}" rel="stylesheet">
 <link href="{$WEB_ROOT}/assets/css/fontawesome-all.min.css" rel="stylesheet">
-<link href="{$WEB_ROOT}/templates/{$template}/css/wlx.css?v={$versionHash}-wc10" rel="stylesheet">
+<link href="{$WEB_ROOT}/templates/{$template}/css/wlx.css?v={$versionHash}-wc11" rel="stylesheet">
 {assetExists file="custom.css"}
 <link href="{$__assetPath__}" rel="stylesheet">
 {/assetExists}
-<link rel="icon" type="image/png" sizes="32x32" href="{$WEB_ROOT}/templates/{$template}/img/favicon-32.png">
-<link rel="apple-touch-icon" href="{$WEB_ROOT}/templates/{$template}/img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="{$WEB_ROOT}/templates/{$template}/img/favicon-32.png?v=2">
+<link rel="icon" type="image/svg+xml" sizes="any" href="{$WEB_ROOT}/templates/{$template}/img/wlx-mark.svg?v=2">
+<link rel="apple-touch-icon" href="{$WEB_ROOT}/templates/{$template}/img/apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#FFFFFF">
 
 <script>

@@ -25,7 +25,7 @@
         <meta property="og:site_name" content="WLX Limited">
         <meta property="og:title" content="{if $templatefile == 'homepage'}WLX Limited{else}{$pagetitle|escape} · WLX Limited{/if}">
         <meta property="og:description" content="{$wfDesc|escape}">
-        <meta property="og:image" content="{$systemurl}templates/{$template}/img/og.png?v=2">
+        <meta property="og:image" content="{$systemurl}templates/{$template}/img/og.png?v=3">
         <meta name="twitter:card" content="summary_large_image">
     {/if}
     {include file="$template/includes/head.tpl"}
@@ -39,7 +39,7 @@
     <header id="header" class="wf-header">
         <div class="wf-container wf-header-inner">
             <a class="wf-logo" href="{$WEB_ROOT}/" aria-label="WLX Limited">
-                <span class="wf-logo-mark" aria-hidden="true"><img src="{$WEB_ROOT}/templates/{$template}/img/wlx-mark.svg" alt="" width="24" height="24"></span><span class="wf-logo-word">WLX</span>
+                <img src="{$WEB_ROOT}/templates/{$template}/img/wlx-logo.svg" alt="" width="156" height="40">
             </a>
 
             <nav class="wf-nav" id="wfNav" aria-label="{$LANG.wlxF_primaryNav|default:'Main menu'|escape}">

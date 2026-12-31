@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" role="img" aria-labelledby="wlxMarkTitle wlxMarkDesc">
-  <title id="wlxMarkTitle">WLX</title>
-  <desc id="wlxMarkDesc">WLX Core Weave network mark</desc>
-  <g transform="translate(1 1)" fill="none" stroke="#171719" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M18 40 40 18 55 33 70 18 92 40 77 55 92 70 70 92 55 77 40 92 18 70 33 55Z"/>
-    <path d="M33 55h44M55 33v44"/>
-  </g>
-  <circle cx="56" cy="56" r="5" fill="#18A5C4"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="WLX"><style>@media (prefers-color-scheme:dark){path{fill:#fff}}</style><path fill="#07124A" fill-rule="evenodd" d="M0 32.27L17.73 50L0 67.73L32.27 100L50 82.27L67.73 100L100 67.73L82.27 50L100 32.27L67.73 0L50 17.73L32.27 0ZM45.57 25.83L45.57 45.57L25.83 45.57L12.54 32.27L32.27 12.54ZM67.73 12.54L87.46 32.27L74.16 45.57L54.43 45.57L54.43 25.83ZM87.46 67.73L67.73 87.46L54.43 74.16L54.43 54.43L74.16 54.43ZM32.27 87.46L12.54 67.73L25.83 54.43L45.57 54.43L45.57 74.16Z"/><circle cx="49.9985" cy="49.9985" r="7.68235" fill="#18A5C4"/></svg>
