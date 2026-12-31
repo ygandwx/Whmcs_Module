@@ -45,7 +45,7 @@
                 <a class="wf-btn wf-btn-ghost" href="clientarea.php?action=invoices">{include file="$template/includes/wf-icon.tpl" i="doc"}{$LANG.wlxF_dashPay|default:'Pay invoices'}</a>
             {/if}
             <a class="wf-btn wf-btn-ghost" href="submitticket.php">{include file="$template/includes/wf-icon.tpl" i="chat"}{$LANG.wlxF_dashTicket|default:'Open a ticket'}</a>
-            <a class="wf-btn wf-btn-ghost" href="{$WEB_ROOT}/public/service/lir-service/">{include file="$template/includes/wf-icon.tpl" i="ip"}{$LANG.wlxC_dashOrderIp|default:'Order IP or ASN'}</a>
+            <a class="wf-btn wf-btn-ghost" href="{$WEB_ROOT}/public/service/lir-service/">{include file="$template/includes/wf-icon.tpl" i="ip"}{$LANG.wlxC_dashOrderIp|default:'IP and ASN enquiry'}</a>
             <a class="wf-btn wf-btn-primary" href="{$WEB_ROOT}/public/service/dedicated-servers/">{include file="$template/includes/wf-icon.tpl" i="server"}{$LANG.wlxF_dashOrder|default:'Order a server'}</a>
         </div>
     </div>

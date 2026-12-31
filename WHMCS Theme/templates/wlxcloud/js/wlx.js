@@ -138,6 +138,60 @@
         markSub();
     }
 
+    /* ---------- IP and ASN price sliders, and ticket links that carry the choice ---------- */
+    function ticketLink(link, values) {
+        var fill = function (text) {
+            return (text || '').replace(/\[(\w+)\]/g, function (all, key) { return values[key] || ''; });
+        };
+        var base = link.getAttribute('href').split('&subject=')[0];
+        link.setAttribute('href', base + '&subject=' + encodeURIComponent(fill(link.getAttribute('data-subject'))) +
+            '&message=' + encodeURIComponent(fill(link.getAttribute('data-message')).split('|').join('\n')));
+    }
+
+    Array.prototype.slice.call(doc.querySelectorAll('[data-wf-calc]')).forEach(function (box) {
+        var range = box.querySelector('input[type="range"]');
+        var stops = Array.prototype.slice.call(box.querySelectorAll('.wf-slider-stops button'));
+        var link = box.querySelector('[data-wf-ticket]');
+
+        function show(selector, visible) {
+            Array.prototype.slice.call(box.querySelectorAll(selector)).forEach(function (el) { el.hidden = !visible(el); });
+        }
+
+        function update() {
+            var stop = stops[+range.value];
+            var values = {};
+            Object.keys(stop.dataset).forEach(function (key) { values[key] = stop.dataset[key]; });
+            var region = box.querySelector('input[type="radio"]:checked');
+            if (region) { values.region = region.value; }
+
+            stops.forEach(function (other, index) {
+                other.classList.toggle('is-on', other === stop);
+                other.classList.toggle('is-past', index < +range.value);
+            });
+            range.style.setProperty('--fill', (100 * range.value / range.max) + '%');
+            range.setAttribute('aria-valuetext', values.label);
+            Array.prototype.slice.call(box.querySelectorAll('[data-out]')).forEach(function (el) {
+                el.textContent = values[el.getAttribute('data-out')] || el.getAttribute('data-quote') || '';
+            });
+            show('[data-if-price]', function () { return !!values.price; });
+            show('[data-if-quote]', function () { return !values.price; });
+            show('[data-if]', function (el) { return !!values[el.getAttribute('data-if')]; });
+            box.classList.toggle('is-quote', !values.price);
+            if (link) { ticketLink(link, values); }
+        }
+
+        stops.forEach(function (stop, index) {
+            stop.addEventListener('click', function () { range.value = index; update(); });
+        });
+        box.addEventListener('input', update);
+        box.addEventListener('change', update);
+        update();
+    });
+
+    Array.prototype.slice.call(doc.querySelectorAll('[data-wf-ticket]')).forEach(function (link) {
+        if (!link.closest('[data-wf-calc]')) { ticketLink(link, {}); }
+    });
+
     /* ---------- Inventory: location tabs and filters ---------- */
     Array.prototype.slice.call(doc.querySelectorAll('[data-wf-inventory]')).forEach(function (box) {
         var groupTabs = Array.prototype.slice.call(box.querySelectorAll('[data-wf-group-tab]'));

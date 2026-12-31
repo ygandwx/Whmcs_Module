@@ -16,12 +16,10 @@
 <nav class="wf-entry" aria-label="{$LANG.wlxC_navProducts|default:'Products'|escape}">
     <ul>
         <li><a href="{$WEB_ROOT}/public/service/dedicated-servers/"><span class="wf-ico">{include file="$template/includes/wf-icon.tpl" i="server"}</span><b>{$LANG.wlxF_navDedicated|default:'Dedicated servers'}</b><span class="wf-entry-price">{if $wlxDedicatedFrom}{$LANG.wlxC_from|default:'From'} <strong>{$wlxDedicatedFrom}</strong>/{$LANG.wlxV47PerMonth|default:'mo'}{else}{$LANG.wlxC_seeStock|default:'See live stock'}{/if}</span></a></li>
-        {if !empty($wlxIpProducts)}
-            {foreach $wlxIpProducts as $item}
-                {if $item@iteration <= 3}
-                <li><a href="{$WEB_ROOT}/public/service/lir-service/#{$item.kind|escape}"><span class="wf-ico">{include file="$template/includes/wf-icon.tpl" i=$item.icon}</span><b>{if $item.kind == 'ipv4'}{$LANG.wlxC_ipv4Title|default:'IPv4 leasing'}{elseif $item.kind == 'ipv6'}{$LANG.wlxC_ipv6Title|default:'IPv6 leasing'}{elseif $item.kind == 'asn'}{$LANG.wlxC_asnTitle|default:'ASN registration'}{else}{$item.name|escape}{/if}</b><span class="wf-entry-price">{$LANG.wlxC_from|default:'From'} <strong>{$item.priceShort}</strong>{if $item.cycle == 'year'}/{$LANG.wlxC_year|default:'year'}{elseif $item.cycle == 'month'}/{$LANG.wlxC_month|default:'month'}{/if}</span></a></li>
-                {/if}
-            {/foreach}
+        {if !empty($wlxIpPrices)}
+            <li><a href="{$WEB_ROOT}/public/service/lir-service/#ipv4"><span class="wf-ico">{include file="$template/includes/wf-icon.tpl" i="ip"}</span><b>{$LANG.wlxC_ipv4Title|default:'IPv4 leasing'}</b><span class="wf-entry-price">{$LANG.wlxC_from|default:'From'} <strong>{$wlxIpPrices.ipv4.0.price}</strong>/{$LANG.wlxC_year|default:'year'}</span></a></li>
+            <li><a href="{$WEB_ROOT}/public/service/lir-service/#ipv6"><span class="wf-ico">{include file="$template/includes/wf-icon.tpl" i="layers"}</span><b>{$LANG.wlxC_ipv6Title|default:'IPv6 leasing'}</b><span class="wf-entry-price">{$LANG.wlxC_from|default:'From'} <strong>{$wlxIpPrices.ipv6.0.price}</strong>/{$LANG.wlxC_year|default:'year'}</span></a></li>
+            <li><a href="{$WEB_ROOT}/public/service/lir-service/#asn"><span class="wf-ico">{include file="$template/includes/wf-icon.tpl" i="key"}</span><b>{$LANG.wlxC_asnTitle|default:'ASN registration'}</b><span class="wf-entry-price">{$LANG.wlxC_from|default:'From'} <strong>{$wlxIpPrices.asn.0.price}</strong>/{$LANG.wlxC_year|default:'year'}</span></a></li>
         {else}
             <li><a href="{$WEB_ROOT}/public/service/lir-service/"><span class="wf-ico">{include file="$template/includes/wf-icon.tpl" i="ip"}</span><b>{$LANG.wlxC_navIp|default:'IP and ASN'}</b><span class="wf-entry-price">{$LANG.wlxF_byQuote|default:'By quote'}</span></a></li>
             <li><a href="{$WEB_ROOT}/public/service/ip-transit/"><span class="wf-ico">{include file="$template/includes/wf-icon.tpl" i="route"}</span><b>{$LANG.wlxF_navTransit|default:'IP transit'}</b><span class="wf-entry-price">{$LANG.wlxF_byQuote|default:'By quote'}</span></a></li>

@@ -14,7 +14,7 @@
         {elseif $wlxPublicPageKey == 'gpu'}{assign var=wfDesc value=$LANG.wlxF_metaGpu|default:'GPU servers for AI inference and private models in Asia-Pacific, on dedicated hardware with fixed monthly pricing.'}
         {elseif $wlxPublicPageKey == 'colocation'}{assign var=wfDesc value=$LANG.wlxF_metaColo|default:'Colocation in Asia-Pacific with A + B power feeds, cross-connects, BGP and IP transit, and remote hands. Available now in Hong Kong.'}
         {elseif $wlxPublicPageKey == 'transit'}{assign var=wfDesc value=$LANG.wlxF_metaTransit|default:'IP transit for Asia-Pacific: blended upstream carriers, BGP sessions and RPKI-aware routing.'}
-        {elseif $wlxPublicPageKey == 'lir'}{assign var=wfDesc value=$LANG.wlxF_metaLir|default:'Lease IPv4 and IPv6 from Asia-Pacific, the United States and other regions, get help buying IP addresses, or register an ASN with WLX Limited.'}
+        {elseif $wlxPublicPageKey == 'lir'}{assign var=wfDesc value=$LANG.wlxF_metaLir|default:'Lease IPv4 and IPv6 addresses from Asia-Pacific, North America and other regions, or register an ASN. WLX is an LIR member of RIPE NCC, ARIN and APNIC.'}
         {elseif $wlxPublicSection == 'solutions'}{assign var=wfDesc value=$LANG.wlxF_metaSolutions|default:'Recommended WLX servers and network setups for AI, virtualisation and data-intensive workloads in Asia-Pacific.'}
         {elseif $wlxPublicPageKey == 'network'}{assign var=wfDesc value=$LANG.wlxF_metaNetwork|default:'Test the WLX network: run ping, MTR, traceroute and NextTrace to your own IP.'}
         {elseif $wlxPublicPageKey == 'contact' || $wlxPublicPageKey == 'quote'}{assign var=wfDesc value=$LANG.wlxF_metaContact|default:'Contact WLX Limited by email at wlx@wlx.hk. Quotes are answered within 24 hours.'}
@@ -58,7 +58,7 @@
                                 <div class="wf-mega-col">
                                     <p class="wf-mega-title">{$LANG.wlxC_navIp|default:'IP and ASN'}</p>
                                     <a href="{$WEB_ROOT}/public/service/lir-service/#ipv4"><b>{$LANG.wlxC_ipv4Title|default:'IPv4 leasing'}</b><span>{$LANG.wlxC_megaV4|default:'Blocks from /24'}</span></a>
-                                    <a href="{$WEB_ROOT}/public/service/lir-service/#ipv6"><b>{$LANG.wlxC_ipv6Title|default:'IPv6 leasing'}</b><span>{$LANG.wlxC_megaV6|default:'From /40 up to /29'}</span></a>
+                                    <a href="{$WEB_ROOT}/public/service/lir-service/#ipv6"><b>{$LANG.wlxC_ipv6Title|default:'IPv6 leasing'}</b><span>{$LANG.wlxC_megaV6|default:'From /40 up to /32'}</span></a>
                                     <a href="{$WEB_ROOT}/public/service/lir-service/#asn"><b>{$LANG.wlxC_asnTitle|default:'ASN registration'}</b><span>{$LANG.wlxC_megaAsn|default:'RIPE registration and sponsorship'}</span></a>
                                 </div>
                                 <div class="wf-mega-col">

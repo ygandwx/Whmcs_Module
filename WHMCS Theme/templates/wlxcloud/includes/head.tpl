@@ -4,7 +4,7 @@
 <link href="{assetPath file='all.min.css'}?v={$versionHash}" rel="stylesheet">
 <link href="{assetPath file='theme.min.css'}?v={$versionHash}" rel="stylesheet">
 <link href="{$WEB_ROOT}/assets/css/fontawesome-all.min.css" rel="stylesheet">
-<link href="{$WEB_ROOT}/templates/{$template}/css/wlx.css?v={$versionHash}-wc9" rel="stylesheet">
+<link href="{$WEB_ROOT}/templates/{$template}/css/wlx.css?v={$versionHash}-wc10" rel="stylesheet">
 {assetExists file="custom.css"}
 <link href="{$__assetPath__}" rel="stylesheet">
 {/assetExists}

@@ -600,128 +600,74 @@ function wlxV29BuildDedicatedGroups($vars)
 }
 }
 
-if (!function_exists('wlxCloudBuildIpProducts')) {
+if (!function_exists('wlxCloudIpPrices')) {
     /**
-     * IP and ASN products for the WLX Cloud theme ($wlxIpProducts), read from
-     * visible product groups whose name mentions IP, ASN or LIR, plus the lowest
-     * dedicated server price ($wlxDedicatedFrom).
+     * Reference prices for the IP and ASN page and the homepage ($wlxIpPrices), in USD.
+     * These services are sold by ticket, so the prices live here and not in WHMCS products.
      *
-     * Size lines in the product description become a price list:
-     *   IPv4 /24 — $1,200 / Year
-     * Block lines become the available ranges:
-     *   RIPE NCC IPv4 Blocks (/18 – /24)
+     * To change a price, edit the number. null shows "By quote".
+     *   ipv4: price per year, by prefix size
+     *   ipv6: price per year, by prefix size (/32 is the largest)
+     *   asn:  total price for the whole term, by number of years
      */
-    function wlxCloudBuildIpProducts($vars, array $dedicatedGroups)
+    function wlxCloudIpPrices()
     {
-        if (!isset($vars['template']) || strtolower((string) $vars['template']) !== 'wlxcloud') {
-            return array();
+        $ipv4 = array(24 => 1200, 23 => 2200, 22 => 4000, 21 => null, 20 => null);
+        $ipv6 = array(40 => 120, 36 => 400, 32 => 1200);
+        $asn = array(1 => 150, 2 => 250, 3 => 300);
+
+        $usd = function ($amount, $decimals = 0) {
+            return $amount === null ? '' : '$' . number_format($amount, $decimals);
+        };
+
+        $result = array('ipv4' => array(), 'ipv6' => array(), 'asn' => array());
+        foreach ($ipv4 as $bits => $price) {
+            $count = pow(2, 32 - $bits);
+            $result['ipv4'][] = array(
+                'size' => '/' . $bits,
+                'count' => number_format($count),
+                'price' => $usd($price),
+                'month' => $price === null ? '' : $usd($price / 12, $price % 12 ? 2 : 0),
+                'unit' => $price === null ? '' : $usd($price / 12 / $count, 2),
+            );
+        }
+        foreach ($ipv6 as $bits => $price) {
+            $result['ipv6'][] = array(
+                'size' => '/' . $bits,
+                'count' => number_format(pow(2, 48 - $bits)),
+                'price' => $usd($price),
+            );
+        }
+        foreach ($asn as $years => $price) {
+            $result['asn'][] = array(
+                'years' => $years,
+                'price' => $usd($price),
+                'perYear' => $price === null ? '' : $usd($price / $years, $price % $years ? 2 : 0),
+                'save' => $price === null ? '' : $usd($asn[1] * $years - $price),
+            );
         }
 
-        $result = array('wlxIpProducts' => array(), 'wlxDedicatedFrom' => '');
+        return $result;
+    }
+}
 
+if (!function_exists('wlxCloudDedicatedFrom')) {
+    /** Lowest price of a dedicated server in stock ($wlxDedicatedFrom). */
+    function wlxCloudDedicatedFrom(array $dedicatedGroups)
+    {
         $lowest = null;
+        $from = '';
         foreach ($dedicatedGroups as $group) {
             foreach ($group['products'] as $item) {
                 if (!$item['available'] || !$item['perMonth'] || ($lowest !== null && $item['amount'] >= $lowest)) {
                     continue;
                 }
                 $lowest = $item['amount'];
-                $result['wlxDedicatedFrom'] = $item['priceShort'];
+                $from = $item['priceShort'];
             }
         }
 
-        try {
-            $groupIds = array();
-            foreach (Capsule::table('tblproductgroups')->where('hidden', 0)->orderBy('order', 'asc')->get(array('id', 'name')) as $group) {
-                if (preg_match('/\b(?:ASN|IP|IPv4|IPv6|LIR)\b/i', $group->name) && !preg_match('/dedicated|transit/i', $group->name)) {
-                    $groupIds[] = (int) $group->id;
-                }
-            }
-            if (!$groupIds) {
-                return $result;
-            }
-
-            $clientId = isset($_SESSION['uid']) ? (int) $_SESSION['uid'] : 0;
-            $currencyData = function_exists('getCurrency') ? getCurrency($clientId) : array('id' => 1);
-            $currencyId = isset($_SESSION['currency']) && (int) $_SESSION['currency'] > 0
-                ? (int) $_SESSION['currency']
-                : (int) (isset($currencyData['id']) ? $currencyData['id'] : 1);
-
-            $products = Capsule::table('tblproducts')->whereIn('gid', $groupIds)->where('hidden', 0)
-                ->orderBy('order', 'asc')->orderBy('id', 'asc')
-                ->get(array('id', 'paytype', 'name', 'description', 'stockcontrol', 'qty'));
-
-            $cycles = array(
-                array('monthly', 'msetupfee', 'month', 1), array('quarterly', 'qsetupfee', '3 months', 3),
-                array('semiannually', 'ssetupfee', '6 months', 6), array('annually', 'asetupfee', 'year', 12),
-                array('biennially', 'bsetupfee', '2 years', 24), array('triennially', 'tsetupfee', '3 years', 36),
-            );
-            $icons = array('ipv4' => 'ip', 'ipv6' => 'layers', 'asn' => 'key');
-
-            foreach ($products as $product) {
-                $pricing = Capsule::table('tblpricing')->where('type', 'product')
-                    ->where('currency', $currencyId)->where('relid', (int) $product->id)->first();
-                $kind = preg_match('/IPv?6/i', $product->name) ? 'ipv6'
-                    : (preg_match('/IPv?4/i', $product->name) ? 'ipv4'
-                    : (preg_match('/\bASN?\b/i', $product->name) ? 'asn' : 'ip-' . (int) $product->id));
-
-                $price = '';
-                $cycleName = '';
-                $setup = '';
-                foreach ($cycles as $cycle) {
-                    if (!$pricing || !isset($pricing->{$cycle[0]}) || (float) $pricing->{$cycle[0]} < 0) {
-                        continue;
-                    }
-                    $price = wlxV15FormatPrice((float) $pricing->{$cycle[0]}, $currencyId);
-                    $cycleName = strtolower((string) $product->paytype) === 'recurring' ? $cycle[2] : '';
-                    if (isset($pricing->{$cycle[1]}) && (float) $pricing->{$cycle[1]} > 0) {
-                        $setup = wlxV15FormatPrice((float) $pricing->{$cycle[1]}, $currencyId);
-                    }
-                    break;
-                }
-
-                $tiers = array();
-                $ranges = array();
-                $features = array();
-                $summary = '';
-                foreach (wlxV15DescriptionLines($product->description) as $line) {
-                    if (preg_match('/^(?:IPv[46]\s*)?(\/\d{1,3})\s*[—–:-]+\s*(\S*\d[\d.,]*(?:\s?[A-Z]{3})?)\s*\/\s*([a-z]+)/iu', $line, $m)) {
-                        $unit = strtolower($m[3]);
-                        $tiers[] = array('size' => $m[1], 'price' => $m[2], 'cycle' => $unit === 'yr' ? 'year' : ($unit === 'mo' ? 'month' : $unit));
-                    } elseif (preg_match('/^(.+?)\s+IPv[46]\s+Blocks?\s*\(([^)]+)\)/iu', $line, $m)) {
-                        $ranges[] = array('registry' => $m[1], 'sizes' => $m[2]);
-                    } elseif ($summary === '' && strlen($line) > 40) {
-                        $summary = $line;
-                    }
-                    foreach (array('rpki' => '/\bRPKI\b/i', 'loa' => '/\bLOA\b/i', 'bgp' => '/\bBGP announcements?\b/i') as $feature => $pattern) {
-                        if (preg_match($pattern, $line) && !in_array($feature, $features, true)) {
-                            $features[] = $feature;
-                        }
-                    }
-                }
-
-                list($priceShort) = wlxV47ShortPrice($price);
-                list($setupShort) = wlxV47ShortPrice($setup);
-                $result['wlxIpProducts'][] = array(
-                    'id' => (int) $product->id,
-                    'kind' => $kind,
-                    'icon' => isset($icons[$kind]) ? $icons[$kind] : 'ip',
-                    'name' => $product->name,
-                    'summary' => $summary,
-                    'priceShort' => $priceShort,
-                    'cycle' => $cycleName,
-                    'setupFee' => $setupShort,
-                    'tiers' => $tiers,
-                    'ranges' => $ranges,
-                    'features' => $features,
-                    'available' => $price !== '' && (!(bool) $product->stockcontrol || (int) $product->qty > 0),
-                );
-            }
-        } catch (Throwable $exception) {
-            $result['wlxIpProducts'] = array();
-        }
-
-        return $result;
+        return $from;
     }
 }
 
@@ -730,7 +676,14 @@ if (!function_exists('wlxCloudPageVars')) {
     {
         $dedicated = wlxV29BuildDedicatedGroups($vars);
         $groups = isset($dedicated['wlxDedicatedGroups']) ? $dedicated['wlxDedicatedGroups'] : array();
-        return array_merge($dedicated, wlxCloudBuildIpProducts($vars, $groups));
+        if (!isset($vars['template']) || strtolower((string) $vars['template']) !== 'wlxcloud') {
+            return $dedicated;
+        }
+
+        return array_merge($dedicated, array(
+            'wlxIpPrices' => wlxCloudIpPrices(),
+            'wlxDedicatedFrom' => wlxCloudDedicatedFrom($groups),
+        ));
     }
 }
 

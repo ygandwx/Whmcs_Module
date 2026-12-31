@@ -121,7 +121,7 @@
 
     {include file="$template/includes/generate-password.tpl"}
 
-    <script src="{$WEB_ROOT}/templates/{$template}/js/wlx.js?v={$versionHash}-wc1" defer></script>
+    <script src="{$WEB_ROOT}/templates/{$template}/js/wlx.js?v={$versionHash}-wc2" defer></script>
     {$footeroutput}
 
 </body>
