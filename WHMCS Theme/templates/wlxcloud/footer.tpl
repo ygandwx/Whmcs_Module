@@ -20,7 +20,7 @@
         <div class="wf-container">
             <div class="wf-footer-grid">
                 <div class="wf-footer-col">
-                    <a class="wf-logo" href="{$WEB_ROOT}/" aria-label="WLX Limited"><img src="{$WEB_ROOT}/templates/{$template}/img/wlx-logo.svg" alt="" width="156" height="40"></a>
+                    <a class="wf-logo" href="{$WEB_ROOT}/" aria-label="WLX Limited"><img src="{$WEB_ROOT}/templates/{$template}/img/wlx-logo.svg?v=2" alt="" width="128" height="40"></a>
                     <p class="wf-footer-about">{$LANG.wlxF_footerAbout|default:'WLX provides reliable, cost-effective servers and network services.'}</p>
                     <ul class="wf-footer-contact">
                         <li><a href="mailto:wlx@wlx.hk">{include file="$template/includes/wf-icon.tpl" i="mail"}wlx@wlx.hk</a></li>
