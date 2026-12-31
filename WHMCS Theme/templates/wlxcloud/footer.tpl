@@ -64,7 +64,7 @@
             </div>
 
             <div class="wf-footer-bottom">
-                <p>{lang key="copyrightFooterNotice" year=$date_year company=$companyname} · {$LANG.wlxF_hongKong|default:'Hong Kong'}</p>
+                <p>{lang key="copyrightFooterNotice" year=$date_year company=$companyname}</p>
                 <div class="wf-footer-legal">
                     <a href="{$WEB_ROOT}/public/legal/privacy/">{$LANG.wlxF_privacy|default:'Privacy Policy'}</a>
                     <a href="{$WEB_ROOT}/public/legal/terms/">{$LANG.wlxF_terms|default:'Terms of Service'}</a>

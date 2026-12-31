@@ -4,7 +4,7 @@
 {foreach $wlxIpProducts as $item}
     <article class="wf-pcard" id="{$item.kind|escape}">
         <h3>{if $item.kind == 'ipv4'}{$LANG.wlxC_ipv4Title|default:'IPv4 leasing'}{elseif $item.kind == 'ipv6'}{$LANG.wlxC_ipv6Title|default:'IPv6 leasing'}{elseif $item.kind == 'asn'}{$LANG.wlxC_asnTitle|default:'ASN registration'}{else}{$item.name|escape}{/if}</h3>
-        <p class="wf-pcard-text">{if $item.kind == 'ipv4'}{$LANG.wlxC_ipv4Text|default:'IPv4 blocks for your servers or your own network, with BGP announcement available in Hong Kong.'}{elseif $item.kind == 'ipv6'}{$LANG.wlxC_ipv6Text|default:'IPv6 blocks from a single site up to provider scale, ready to announce.'}{elseif $item.kind == 'asn'}{$LANG.wlxC_asnText|default:'Get your own AS number under WLX sponsorship, for ISPs, hosting providers and enterprises.'}{else}{$item.summary|escape}{/if}</p>
+        <p class="wf-pcard-text">{if $item.kind == 'ipv4'}{$LANG.wlxC_ipv4Text|default:'IPv4 blocks for your servers or your own network, from Asia-Pacific, the United States and other regions.'}{elseif $item.kind == 'ipv6'}{$LANG.wlxC_ipv6Text|default:'IPv6 blocks from a single site up to provider scale, ready to announce.'}{elseif $item.kind == 'asn'}{$LANG.wlxC_asnText|default:'Get your own AS number under WLX sponsorship, for ISPs, hosting providers and enterprises.'}{else}{$item.summary|escape}{/if}</p>
         {if $item.tiers}
             <table class="wf-tiers">
                 <tbody>
@@ -25,7 +25,7 @@
             {/foreach}
             {if in_array('rpki', $item.features)}<li>{include file="$template/includes/wf-icon.tpl" i="check"}{$LANG.wlxC_featRpki|default:'RPKI and IRR route objects'}</li>{/if}
             {if in_array('loa', $item.features)}<li>{include file="$template/includes/wf-icon.tpl" i="check"}{$LANG.wlxC_featLoa|default:'LOA included'}</li>{/if}
-            {if in_array('bgp', $item.features)}<li>{include file="$template/includes/wf-icon.tpl" i="check"}{$LANG.wlxC_featBgp|default:'BGP announcement in Hong Kong'}</li>{/if}
+            {if in_array('bgp', $item.features)}<li>{include file="$template/includes/wf-icon.tpl" i="check"}{$LANG.wlxC_featBgp|default:'BGP announcement available'}</li>{/if}
         </ul>
         <div class="wf-pcard-buy">
             <span class="wf-pprice">{$item.priceShort}{if $item.cycle}<small>/{if $item.cycle == 'year'}{$LANG.wlxC_year|default:'year'}{elseif $item.cycle == 'month'}{$LANG.wlxC_month|default:'month'}{else}{$item.cycle|escape}{/if}</small>{/if}</span>

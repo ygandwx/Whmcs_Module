@@ -2,8 +2,8 @@
 <section class="wf-hero">
     <div class="wf-hero-in">
     <div class="wf-hero-copy">
-        <h1 class="wf-h1 wf-rise-2">{$LANG.wlxF_aboutTitle|default:'A Hong Kong infrastructure company, running its own network.'}</h1>
-        <p class="wf-lead wf-rise-3">{$LANG.wlxF_aboutLead|default:'We run dedicated servers, colocation and network services in Hong Kong — on our own hardware and our own network, with one team answering for all of it.'}</p>
+        <h1 class="wf-h1 wf-rise-2">{$LANG.wlxF_aboutTitle|default:'Infrastructure for Asia-Pacific, on our own network.'}</h1>
+        <p class="wf-lead wf-rise-3">{$LANG.wlxF_aboutLead|default:'We run dedicated servers, colocation, IP and network services on our own hardware and our own network. Hong Kong is our first location, and we are expanding across Asia-Pacific and beyond.'}</p>
         <div class="wf-actions wf-rise-3">
             <a class="wf-btn wf-btn-primary wf-btn-lg" href="{$WEB_ROOT}/public/company/contact/">{$LANG.wlxF_navContact|default:'Contact us'}</a>
             <a class="wf-btn wf-btn-ghost wf-btn-lg" href="{$WEB_ROOT}/public/network/">{$LANG.wlxF_viewNetwork|default:'View our network'}</a>
@@ -17,7 +17,7 @@
 
 <section class="wf-section" data-reveal>
     <div class="wf-grid">
-        <div><span class="wf-ico">{include file="$template/includes/wf-icon.tpl" i="server"}</span><h3>{$LANG.wlxF_aboutHw|default:'Our hardware'}</h3><p>{$LANG.wlxF_aboutHwText|default:'The servers we rent are ours, racked in Hong Kong.'}</p></div>
+        <div><span class="wf-ico">{include file="$template/includes/wf-icon.tpl" i="server"}</span><h3>{$LANG.wlxF_aboutHw|default:'Our hardware'}</h3><p>{$LANG.wlxF_aboutHwText|default:'The servers we rent are ours, starting with our first site in Hong Kong.'}</p></div>
         <div><span class="wf-ico">{include file="$template/includes/wf-icon.tpl" i="globe"}</span><h3>{$LANG.wlxF_aboutNet|default:'Our network'}</h3><p>{$LANG.wlxF_aboutNetText|default:'Run by our own team, with blended upstream transit.'}</p></div>
         <div><span class="wf-ico">{include file="$template/includes/wf-icon.tpl" i="ip"}</span><h3>{$LANG.wlxF_aboutLir|default:'Our LIR team'}</h3><p>{$LANG.wlxF_aboutLirText|default:'IP addresses, ASN, RPKI and IRR handled in-house.'}</p></div>
         <div><span class="wf-ico">{include file="$template/includes/wf-icon.tpl" i="chat"}</span><h3>{$LANG.wlxF_aboutSupport|default:'Our support'}</h3><p>{$LANG.wlxF_aboutSupportText|default:'Engineers reply within the hour, in English and Chinese.'}</p></div>

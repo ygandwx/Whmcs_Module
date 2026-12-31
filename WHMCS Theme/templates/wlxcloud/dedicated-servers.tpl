@@ -2,7 +2,7 @@
 <section class="wf-hero">
     <div class="wf-hero-in">
     <div class="wf-hero-copy">
-        <h1 class="wf-h1 wf-rise-2">{$LANG.wlxF_dedTitle|default:'Dedicated servers in Hong Kong, built for production.'}</h1>
+        <h1 class="wf-h1 wf-rise-2">{$LANG.wlxF_dedTitle|default:'Dedicated servers for Asia-Pacific, built for production.'}</h1>
         <p class="wf-lead wf-rise-3">{$LANG.wlxF_dedLead|default:'High-performance bare metal, large-memory systems and GPU-capable servers for AI inference, private models, virtualisation and data-intensive applications.'}</p>
         <div class="wf-actions wf-rise-3">
             <a class="wf-btn wf-btn-primary wf-btn-lg" href="#inventory">{$LANG.wlxF_seeStock|default:'See live stock'}</a>
@@ -51,9 +51,9 @@
         <div class="wf-faq" data-reveal data-reveal-delay="1">
             <details open><summary>{$LANG.wlxF_faqQ1|default:'How quickly is a server delivered?'}</summary><p>{$LANG.wlxF_faqA1|default:'Each plan shows its delivery time before you order. In-stock servers are handed over within that time.'}</p></details>
             <details><summary>{$LANG.wlxF_faqQ2|default:'Can I get a different CPU, memory or GPU?'}</summary><p>{$LANG.wlxF_faqA2|default:'Yes. Request a quote with the configuration you need and we reply within 24 hours.'}</p></details>
-            <details><summary>{$LANG.wlxF_faqQ3|default:'Where are the servers located?'}</summary><p>{$LANG.wlxF_faqA3|default:'In Hong Kong. Singapore, Tokyo and Los Angeles are coming soon.'}</p></details>
+            <details><summary>{$LANG.wlxF_faqQ3|default:'Where are the servers located?'}</summary><p>{$LANG.wlxF_faqA3|default:'Hong Kong is our first location. Singapore, Tokyo and Los Angeles are coming soon.'}</p></details>
             <details><summary>{$LANG.wlxF_faqQ4|default:'Which payment methods do you accept?'}</summary><p>{$LANG.wlxF_faqA4|default:'Alipay, Visa, Mastercard and other bank cards, Bitcoin, USDT and bank transfer.'}</p></details>
-            <details><summary>{$LANG.wlxF_faqQ5|default:'Can I test the network first?'}</summary><p>{$LANG.wlxF_faqA5|default:'Yes. Run ping, MTR or traceroute from Hong Kong to your own IP on our network page.'} <a href="{$WEB_ROOT}/public/network/">{$LANG.wlxF_navNetwork|default:'Network &amp; looking glass'}</a></p></details>
+            <details><summary>{$LANG.wlxF_faqQ5|default:'Can I test the network first?'}</summary><p>{$LANG.wlxF_faqA5|default:'Yes. Run ping, MTR or traceroute from our network to your own IP on our network page.'} <a href="{$WEB_ROOT}/public/network/">{$LANG.wlxF_navNetwork|default:'Network &amp; looking glass'}</a></p></details>
         </div>
     </div>
 </section>

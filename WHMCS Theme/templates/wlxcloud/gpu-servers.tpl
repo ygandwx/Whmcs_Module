@@ -46,7 +46,7 @@
     <ol class="wf-steps cols-3">
         <li><h3>{$LANG.wlxF_gpuStep1|default:'Tell us the workload'}</h3><p>{$LANG.wlxF_gpuStep1Text|default:'Model, batch size, memory and network needs.'}</p></li>
         <li><h3>{$LANG.wlxF_gpuStep2|default:'Get a proposal'}</h3><p>{$LANG.wlxF_gpuStep2Text|default:'A configuration and monthly price within 24 hours.'}</p></li>
-        <li><h3>{$LANG.wlxF_gpuStep3|default:'Deploy in Hong Kong'}</h3><p>{$LANG.wlxF_gpuStep3Text|default:'Racked, cabled and connected to our network.'}</p></li>
+        <li><h3>{$LANG.wlxF_gpuStep3|default:'Deploy'}</h3><p>{$LANG.wlxF_gpuStep3Text|default:'Racked, cabled and connected to our network.'}</p></li>
     </ol>
 </section>
 

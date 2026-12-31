@@ -2,7 +2,7 @@
 {if $wlxPublicPageKey == 'virtualisation'}
     {assign var=wfSolEyebrow value=$LANG.wlxF_solVirtEyebrow|default:'Solutions · Virtualisation'}
     {assign var=wfSolTitle value=$LANG.wlxF_solVirtTitle|default:'Your own private cloud, on dedicated hardware.'}
-    {assign var=wfSolLead value=$LANG.wlxF_solVirtLead|default:'Run your hypervisor of choice on large-memory servers in Hong Kong, with extra IPv4 and IPv6 for your virtual machines.'}
+    {assign var=wfSolLead value=$LANG.wlxF_solVirtLead|default:'Run your hypervisor of choice on large-memory servers, with extra IPv4 and IPv6 for your virtual machines.'}
     {assign var=wfSolArt value='layers'}
 {elseif $wlxPublicPageKey == 'data'}
     {assign var=wfSolEyebrow value=$LANG.wlxF_solDataEyebrow|default:'Solutions · Data'}
@@ -12,7 +12,7 @@
 {else}
     {assign var=wfSolEyebrow value=$LANG.wlxF_solAiEyebrow|default:'Solutions · AI'}
     {assign var=wfSolTitle value=$LANG.wlxF_solAiTitle|default:'AI inference and private models, on hardware you control.'}
-    {assign var=wfSolLead value=$LANG.wlxF_solAiLead|default:'Serve models, run RAG pipelines and keep data in Hong Kong — on dedicated servers with predictable monthly pricing.'}
+    {assign var=wfSolLead value=$LANG.wlxF_solAiLead|default:'Serve models, run RAG pipelines and keep your data on dedicated servers close to users in Asia-Pacific, with predictable monthly pricing.'}
     {assign var=wfSolArt value='gpu'}
 {/if}
 
@@ -54,7 +54,7 @@
                 <li>{include file="$template/includes/wf-icon.tpl" i="check"}<div><b>{$LANG.wlxF_data3|default:'20 TB of transfer'}</b><span>{$LANG.wlxF_data3Text|default:'Move data in and out at 1 Gbps on every plan.'}</span></div></li>
             {else}
                 <li>{include file="$template/includes/wf-icon.tpl" i="check"}<div><b>{$LANG.wlxF_ai1|default:'Predictable cost'}</b><span>{$LANG.wlxF_ai1Text|default:'A fixed monthly price instead of usage-based fees.'}</span></div></li>
-                <li>{include file="$template/includes/wf-icon.tpl" i="check"}<div><b>{$LANG.wlxF_ai2|default:'Data stays put'}</b><span>{$LANG.wlxF_ai2Text|default:'Models and data on hardware in Hong Kong.'}</span></div></li>
+                <li>{include file="$template/includes/wf-icon.tpl" i="check"}<div><b>{$LANG.wlxF_ai2|default:'Data stays put'}</b><span>{$LANG.wlxF_ai2Text|default:'Models and data stay on hardware only you use.'}</span></div></li>
                 <li>{include file="$template/includes/wf-icon.tpl" i="check"}<div><b>{$LANG.wlxF_ai3|default:'Room to grow'}</b><span>{$LANG.wlxF_ai3Text|default:'Add memory, storage or another server when you need it.'}</span></div></li>
             {/if}
         </ul>

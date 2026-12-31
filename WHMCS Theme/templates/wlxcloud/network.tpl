@@ -1,14 +1,14 @@
 {* /public/network/ — network test console. Talks to the looking-glass endpoint on hk1.lg.wlx.hk
    through js/wlx-network.js (same data attributes as the previous theme). *}
 <section class="wf-page-head">
-    <h1 class="wf-h1 wf-rise-2">{$LANG.wlxF_netTitle|default:'Test our network from Hong Kong.'}</h1>
+    <h1 class="wf-h1 wf-rise-2">{$LANG.wlxF_netTitle|default:'Test our network for yourself.'}</h1>
     <p class="wf-lead wf-rise-3">{$LANG.wlxV49NetHowTo|default:'Choose a location, then run ping, MTR, traceroute or NextTrace from it to your own IP or any public address.'}</p>
 </section>
 
 <section class="wf-section wf-section-tight" id="wlx-network">
     <div class="wf-console" data-reveal data-wlx-console
          data-api="https://hk1.lg.wlx.hk/wlx-lgtest.php"
-         data-msg-running="{$LANG.wlxV47LgRunning|default:'Running %tool% to %target% from Hong Kong…'|escape}"
+         data-msg-running="{$LANG.wlxV47LgRunning|default:'Running %tool% to %target%…'|escape}"
          data-msg-done="{$LANG.wlxV47LgDone|default:'Finished in %seconds%s.'|escape}"
          data-msg-timeout="{$LANG.wlxV47LgTimeout|default:'Stopped after 60 seconds.'|escape}"
          data-msg-invalid_tool="{$LANG.wlxV47LgInvalidTool|default:'Choose a test.'|escape}"

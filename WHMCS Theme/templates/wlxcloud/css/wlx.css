@@ -1350,3 +1350,5 @@ body.wf-body #order-standard_cart .primary-bg-color{background-color:transparent
   .wlx-p29-legal-copy{padding:26px 20px}
 }
 @media (min-width:768px) and (max-width:991px){.wlx-p30-legal-summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:991px){.wf-grid.cols-3{grid-template-columns:1fr}}
+.wf-grid + .wf-actions{margin-top:36px}

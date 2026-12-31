@@ -5,21 +5,21 @@
     <meta charset="{$charset}" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     {if $templatefile == 'homepage'}
-        <title>{$LANG.wlxF_metaHomeTitle|default:'WLX Limited · Dedicated servers, colocation and IP transit in Hong Kong'}</title>
+        <title>{$LANG.wlxF_metaHomeTitle|default:'WLX Limited · Dedicated servers, IP resources and colocation in Asia-Pacific'}</title>
     {else}
         <title>{if $kbarticle.title}{$kbarticle.title} - {/if}{if $inShoppingCart}{$LANG.wlxC_orderTitle|default:'Order'}{else}{$pagetitle}{/if} · WLX</title>
     {/if}
     {if $wfMarketing}
-        {if $wlxPublicPageKey == 'dedicated'}{assign var=wfDesc value=$LANG.wlxF_metaDedicated|default:'Dedicated servers in Hong Kong: AMD Ryzen, EPYC and Intel platforms with NVMe storage and 20 TB of transfer at 1 Gbps.'}
-        {elseif $wlxPublicPageKey == 'gpu'}{assign var=wfDesc value=$LANG.wlxF_metaGpu|default:'GPU servers in Hong Kong for AI inference and private models, on dedicated hardware with fixed monthly pricing.'}
-        {elseif $wlxPublicPageKey == 'colocation'}{assign var=wfDesc value=$LANG.wlxF_metaColo|default:'Colocation in Hong Kong with A + B power feeds, cross-connects, BGP and IP transit, and remote hands.'}
-        {elseif $wlxPublicPageKey == 'transit'}{assign var=wfDesc value=$LANG.wlxF_metaTransit|default:'IP transit in Hong Kong: blended upstream carriers, BGP sessions and RPKI-aware routing.'}
-        {elseif $wlxPublicPageKey == 'lir'}{assign var=wfDesc value=$LANG.wlxF_metaLir|default:'IP address, ASN, RPKI and IRR coordination from WLX Limited, with routing in Hong Kong.'}
-        {elseif $wlxPublicSection == 'solutions'}{assign var=wfDesc value=$LANG.wlxF_metaSolutions|default:'Recommended WLX servers and network setups for AI, virtualisation and data-intensive workloads in Hong Kong.'}
-        {elseif $wlxPublicPageKey == 'network'}{assign var=wfDesc value=$LANG.wlxF_metaNetwork|default:'Test the WLX network in Hong Kong: run ping, MTR, traceroute and NextTrace to your own IP.'}
-        {elseif $wlxPublicPageKey == 'contact' || $wlxPublicPageKey == 'quote'}{assign var=wfDesc value=$LANG.wlxF_metaContact|default:'Contact WLX Limited in Hong Kong by email at wlx@wlx.hk. Quotes are answered within 24 hours.'}
-        {elseif $wlxPublicPageKey == 'about'}{assign var=wfDesc value=$LANG.wlxF_metaAbout|default:'WLX Limited is a Hong Kong infrastructure company providing dedicated servers, colocation and network services.'}
-        {else}{assign var=wfDesc value=$LANG.wlxF_metaHome|default:'WLX Limited provides dedicated servers, GPU servers, colocation, IP transit and IP resources in Hong Kong.'}{/if}
+        {if $wlxPublicPageKey == 'dedicated'}{assign var=wfDesc value=$LANG.wlxF_metaDedicated|default:'Dedicated servers for Asia-Pacific: AMD Ryzen, EPYC and Intel platforms with NVMe storage and 20 TB of transfer at 1 Gbps. First location: Hong Kong.'}
+        {elseif $wlxPublicPageKey == 'gpu'}{assign var=wfDesc value=$LANG.wlxF_metaGpu|default:'GPU servers for AI inference and private models in Asia-Pacific, on dedicated hardware with fixed monthly pricing.'}
+        {elseif $wlxPublicPageKey == 'colocation'}{assign var=wfDesc value=$LANG.wlxF_metaColo|default:'Colocation in Asia-Pacific with A + B power feeds, cross-connects, BGP and IP transit, and remote hands. Available now in Hong Kong.'}
+        {elseif $wlxPublicPageKey == 'transit'}{assign var=wfDesc value=$LANG.wlxF_metaTransit|default:'IP transit for Asia-Pacific: blended upstream carriers, BGP sessions and RPKI-aware routing.'}
+        {elseif $wlxPublicPageKey == 'lir'}{assign var=wfDesc value=$LANG.wlxF_metaLir|default:'Lease IPv4 and IPv6 from Asia-Pacific, the United States and other regions, get help buying IP addresses, or register an ASN with WLX Limited.'}
+        {elseif $wlxPublicSection == 'solutions'}{assign var=wfDesc value=$LANG.wlxF_metaSolutions|default:'Recommended WLX servers and network setups for AI, virtualisation and data-intensive workloads in Asia-Pacific.'}
+        {elseif $wlxPublicPageKey == 'network'}{assign var=wfDesc value=$LANG.wlxF_metaNetwork|default:'Test the WLX network: run ping, MTR, traceroute and NextTrace to your own IP.'}
+        {elseif $wlxPublicPageKey == 'contact' || $wlxPublicPageKey == 'quote'}{assign var=wfDesc value=$LANG.wlxF_metaContact|default:'Contact WLX Limited by email at wlx@wlx.hk. Quotes are answered within 24 hours.'}
+        {elseif $wlxPublicPageKey == 'about'}{assign var=wfDesc value=$LANG.wlxF_metaAbout|default:'WLX Limited provides dedicated servers, colocation, IP and network services for Asia-Pacific on its own hardware and network.'}
+        {else}{assign var=wfDesc value=$LANG.wlxF_metaHome|default:'WLX Limited provides dedicated servers, GPU servers, colocation, IP transit and IP resources across Asia-Pacific, starting in Hong Kong.'}{/if}
         <meta name="description" content="{$wfDesc|escape}">
         <meta property="og:type" content="website">
         <meta property="og:site_name" content="WLX Limited">

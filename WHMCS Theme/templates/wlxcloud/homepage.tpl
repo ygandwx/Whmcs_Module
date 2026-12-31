@@ -3,8 +3,8 @@
     <div class="wf-globe" aria-hidden="true"><canvas data-wf-globe></canvas></div>
     <div class="wf-home-hero-in">
         <div class="wf-home-hero-copy">
-            <h1 class="wf-h1 wf-rise">{$LANG.wlxC_homeTitle|default:'Dedicated servers and IP resources in Hong Kong'}</h1>
-            <p class="wf-lead wf-rise-2">{$LANG.wlxC_homeLead|default:'Rent bare metal, lease IPv4 and IPv6, and register your own ASN, all from the team that runs the hardware and the network.'}</p>
+            <h1 class="wf-h1 wf-rise">{$LANG.wlxC_homeTitle|default:'Dedicated servers and IP resources for Asia-Pacific'}</h1>
+            <p class="wf-lead wf-rise-2">{$LANG.wlxC_homeLead|default:'Rent bare metal, lease or buy IP addresses, and register your own ASN, all from one team. Hong Kong is our first location, with more to follow.'}</p>
             <div class="wf-actions wf-rise-3">
                 <a class="wf-btn wf-btn-primary wf-btn-lg" href="#servers">{$LANG.wlxC_shopServers|default:'Choose a server'}</a>
                 <a class="wf-btn wf-btn-ghost wf-btn-lg" href="#ip-asn">{$LANG.wlxC_shopIp|default:'IP and ASN services'}</a>
@@ -34,7 +34,7 @@
     <div class="wf-title is-row">
         <div>
             <h2 class="wf-h2">{$LANG.wlxF_navDedicated|default:'Dedicated servers'}</h2>
-            <p>{$LANG.wlxC_homeServersText|default:'Live stock and prices in our Hong Kong facility. Every server includes IPv4, IPv6 and transfer on our own network.'}</p>
+            <p>{$LANG.wlxC_homeServersText|default:'Live stock and prices. Every server includes IPv4, IPv6 and transfer on our own network.'}</p>
         </div>
         <a class="wf-link" href="{$WEB_ROOT}/public/service/dedicated-servers/">{$LANG.wlxC_allServers|default:'Compare all servers'}</a>
     </div>
@@ -46,7 +46,7 @@
         <div class="wf-title is-row">
             <div>
                 <h2 class="wf-h2">{$LANG.wlxC_navIp|default:'IP and ASN'}</h2>
-                <p>{$LANG.wlxC_homeIpText|default:'Lease address space or register an AS number, with routing objects set up by our LIR team.'}</p>
+                <p>{$LANG.wlxC_homeIpText|default:'Lease addresses from Asia-Pacific, the United States and other regions, get help buying your own, or register an AS number.'}</p>
             </div>
             <a class="wf-link" href="{$WEB_ROOT}/public/service/lir-service/">{$LANG.wlxC_ipDetails|default:'How it works'}</a>
         </div>

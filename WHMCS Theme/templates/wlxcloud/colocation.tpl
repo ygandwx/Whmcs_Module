@@ -2,8 +2,8 @@
 <section class="wf-hero">
     <div class="wf-hero-in">
     <div class="wf-hero-copy">
-        <h1 class="wf-h1 wf-rise-2">{$LANG.wlxF_coloTitle|default:'Colocation in Hong Kong, on our own network.'}</h1>
-        <p class="wf-lead wf-rise-3">{$LANG.wlxF_coloLead|default:'Rack space with A + B power feeds, cross-connect planning, BGP and IP transit, and remote hands.'}</p>
+        <h1 class="wf-h1 wf-rise-2">{$LANG.wlxF_coloTitle|default:'Asia-Pacific colocation, on our own network.'}</h1>
+        <p class="wf-lead wf-rise-3">{$LANG.wlxF_coloLead|default:'Rack space with A + B power feeds, cross-connect planning, BGP and IP transit, and remote hands. Available now in Hong Kong, with more locations to follow.'}</p>
         <div class="wf-actions wf-rise-3">
             <a class="wf-btn wf-btn-primary wf-btn-lg" href="{$WEB_ROOT}/public/company/quote/?service=colocation">{$LANG.wlxF_coloQuote|default:'Request a colocation quote'}</a>
             <a class="wf-btn wf-btn-ghost wf-btn-lg" href="{$WEB_ROOT}/public/company/contact/">{$LANG.wlxF_navContact|default:'Contact us'}</a>

@@ -2,7 +2,7 @@
    Field names, the token, the honeypot (website) and consent must stay as they are. *}
 <section class="wf-page-head">
     <h1 class="wf-h1 wf-rise-2">{$LANG.wlxV44QuoteTitle|default:'Tell us what you need. We reply within 24 hours.'}</h1>
-    <p class="wf-lead wf-rise-3">{$LANG.wlxV44QuoteText|default:'Share the configuration, network, and budget you have in mind. A Hong Kong engineer checks stock and routing and sends a written quote to your email.'}</p>
+    <p class="wf-lead wf-rise-3">{$LANG.wlxV44QuoteText|default:'Share the configuration, network, and budget you have in mind. A WLX engineer checks stock and routing and sends a written quote to your email.'}</p>
 </section>
 
 <section class="wf-section">

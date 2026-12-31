@@ -2,8 +2,8 @@
 <section class="wf-hero">
     <div class="wf-hero-in">
     <div class="wf-hero-copy">
-        <h1 class="wf-h1 wf-rise-2">{$LANG.wlxF_transitTitle|default:'IP transit from Hong Kong.'}</h1>
-        <p class="wf-lead wf-rise-3">{$LANG.wlxF_transitLead|default:'Blended multi-carrier transit with BGP sessions for servers, racks and networks in Hong Kong.'}</p>
+        <h1 class="wf-h1 wf-rise-2">{$LANG.wlxF_transitTitle|default:'IP transit for Asia-Pacific.'}</h1>
+        <p class="wf-lead wf-rise-3">{$LANG.wlxF_transitLead|default:'Blended multi-carrier transit with BGP sessions for servers, racks and networks. Available now in Hong Kong, with more locations to follow.'}</p>
         <div class="wf-actions wf-rise-3">
             <a class="wf-btn wf-btn-primary wf-btn-lg" href="{$WEB_ROOT}/public/company/quote/?service=transit">{$LANG.wlxF_transitQuote|default:'Request transit pricing'}</a>
             <a class="wf-btn wf-btn-ghost wf-btn-lg" href="{$WEB_ROOT}/public/network/">{$LANG.wlxF_testNetwork|default:'Test our network'}</a>
@@ -64,7 +64,7 @@
     <div class="wf-cta">
         <div>
             <h2 class="wf-h2">{$LANG.wlxC_netTitle|default:'Our own network'}</h2>
-            <p>{$LANG.wlxF_peerText|default:'Run ping, MTR or traceroute from Hong Kong to check your route.'}</p>
+            <p>{$LANG.wlxF_peerText|default:'Run ping, MTR or traceroute from our network to check your route.'}</p>
         </div>
         <div class="wf-actions is-flush">
             <a class="wf-btn wf-btn-primary wf-btn-lg" href="{$WEB_ROOT}/public/network/">{$LANG.wlxF_openLg|default:'Open looking glass'}</a>
